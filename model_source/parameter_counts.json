@@ -1,0 +1,173 @@
+[
+  {
+    "file": "LWM/model_weights.pth",
+    "total_parameters": 603712,
+    "encoder_parameters": 598384,
+    "total_M": 0.603712,
+    "encoder_M": 0.598384,
+    "head_parameters": 5328,
+    "method": "Strict checkpoint load; sum(p.numel() for p in model.parameters()); all parameters require_grad by default."
+  },
+  {
+    "file": "LWM1.1/models/model.pth",
+    "total_parameters": 2470304,
+    "encoder_parameters": 2449408,
+    "total_M": 2.470304,
+    "encoder_M": 2.449408,
+    "head_parameters": 20896,
+    "method": "Strict checkpoint load; sum(p.numel() for p in model.parameters()); all parameters require_grad by default."
+  },
+  {
+    "file": "LWMa/best_model.pth",
+    "total_parameters": 595584,
+    "encoder_parameters": 590256,
+    "total_M": 0.595584,
+    "encoder_M": 0.590256,
+    "head_parameters": 5328,
+    "method": "Strict checkpoint load; sum(p.numel() for p in model.parameters()); all parameters require_grad by default."
+  },
+  {
+    "file": "SWiT/model_hb_200_w_aug_28k_01.pth",
+    "total_parameters": 13739432,
+    "encoder_parameters": 1863168,
+    "total_M": 13.739432,
+    "encoder_M": 1.863168,
+    "head_parameters": 11876264,
+    "method": "Checkpoint parameter keys audited against module source; no optimizer/EMA copy/loss buffers included."
+  },
+  {
+    "file": "SWiT/model_hb_200_w_aug_28k_02.pth",
+    "total_parameters": 13739432,
+    "encoder_parameters": 1863168,
+    "total_M": 13.739432,
+    "encoder_M": 1.863168,
+    "head_parameters": 11876264,
+    "method": "Checkpoint parameter keys audited against module source; no optimizer/EMA copy/loss buffers included."
+  },
+  {
+    "file": "SWiT/model_los_dis_01080.pth",
+    "total_parameters": 13739432,
+    "encoder_parameters": 1863168,
+    "total_M": 13.739432,
+    "encoder_M": 1.863168,
+    "head_parameters": 11876264,
+    "method": "Checkpoint parameter keys audited against module source; no optimizer/EMA copy/loss buffers included."
+  },
+  {
+    "file": "SWiT/model_los_dis_10800.pth",
+    "total_parameters": 13739432,
+    "encoder_parameters": 1863168,
+    "total_M": 13.739432,
+    "encoder_M": 1.863168,
+    "head_parameters": 11876264,
+    "method": "Checkpoint parameter keys audited against module source; no optimizer/EMA copy/loss buffers included."
+  },
+  {
+    "file": "SWiT/model_los_ula_01000.pth",
+    "total_parameters": 13739432,
+    "encoder_parameters": 1863168,
+    "total_M": 13.739432,
+    "encoder_M": 1.863168,
+    "head_parameters": 11876264,
+    "method": "Checkpoint parameter keys audited against module source; no optimizer/EMA copy/loss buffers included."
+  },
+  {
+    "file": "SWiT/model_los_ula_02100.pth",
+    "total_parameters": 13739432,
+    "encoder_parameters": 1863168,
+    "total_M": 13.739432,
+    "encoder_M": 1.863168,
+    "head_parameters": 11876264,
+    "method": "Checkpoint parameter keys audited against module source; no optimizer/EMA copy/loss buffers included."
+  },
+  {
+    "file": "SWiT/model_los_ula_10800.pth",
+    "total_parameters": 13739432,
+    "encoder_parameters": 1863168,
+    "total_M": 13.739432,
+    "encoder_M": 1.863168,
+    "head_parameters": 11876264,
+    "method": "Checkpoint parameter keys audited against module source; no optimizer/EMA copy/loss buffers included."
+  },
+  {
+    "file": "SWiT/model_nlos_63k.pth",
+    "total_parameters": 11640232,
+    "encoder_parameters": 1863168,
+    "total_M": 11.640232,
+    "encoder_M": 1.863168,
+    "head_parameters": 9777064,
+    "method": "Checkpoint parameter keys audited against module source; no optimizer/EMA copy/loss buffers included."
+  },
+  {
+    "file": "SWiT/model_s_200_w_aug_28k_03.pth",
+    "total_parameters": 13739432,
+    "encoder_parameters": 1863168,
+    "total_M": 13.739432,
+    "encoder_M": 1.863168,
+    "head_parameters": 11876264,
+    "method": "Checkpoint parameter keys audited against module source; no optimizer/EMA copy/loss buffers included."
+  },
+  {
+    "file": "SWiT/model_s_200_w_aug_R12k_01.pth",
+    "total_parameters": 13739432,
+    "encoder_parameters": 1863168,
+    "total_M": 13.739432,
+    "encoder_M": 1.863168,
+    "head_parameters": 11876264,
+    "method": "Checkpoint parameter keys audited against module source; no optimizer/EMA copy/loss buffers included."
+  },
+  {
+    "file": "SWiT/model_s_200_wo_aug_R12k_02.pth",
+    "total_parameters": 13739432,
+    "encoder_parameters": 1863168,
+    "total_M": 13.739432,
+    "encoder_M": 1.863168,
+    "head_parameters": 11876264,
+    "method": "Checkpoint parameter keys audited against module source; no optimizer/EMA copy/loss buffers included."
+  },
+  {
+    "file": "WiFo/wifo_base.pkl",
+    "total_parameters": 21595008,
+    "encoder_parameters": 12718592,
+    "total_M": 21.595008,
+    "encoder_M": 12.718592,
+    "head_parameters": 8876416,
+    "method": "Checkpoint parameter keys audited against module source; no optimizer/EMA copy/loss buffers included."
+  },
+  {
+    "file": "WiFo/wifo_large.pkl",
+    "total_parameters": 86093440,
+    "encoder_parameters": 56855808,
+    "total_M": 86.09344,
+    "encoder_M": 56.855808,
+    "head_parameters": 29237632,
+    "method": "Checkpoint parameter keys audited against module source; no optimizer/EMA copy/loss buffers included."
+  },
+  {
+    "file": "WiFo/wifo_little.pkl",
+    "total_parameters": 1430016,
+    "encoder_parameters": 820352,
+    "total_M": 1.430016,
+    "encoder_M": 0.820352,
+    "head_parameters": 609664,
+    "method": "Checkpoint parameter keys audited against module source; no optimizer/EMA copy/loss buffers included."
+  },
+  {
+    "file": "WiFo/wifo_small.pkl",
+    "total_parameters": 5497472,
+    "encoder_parameters": 3213568,
+    "total_M": 5.497472,
+    "encoder_M": 3.213568,
+    "head_parameters": 2283904,
+    "method": "Checkpoint parameter keys audited against module source; no optimizer/EMA copy/loss buffers included."
+  },
+  {
+    "file": "WiFo/wifo_tiny.pkl",
+    "total_parameters": 391616,
+    "encoder_parameters": 213568,
+    "total_M": 0.391616,
+    "encoder_M": 0.213568,
+    "head_parameters": 178048,
+    "method": "Checkpoint parameter keys audited against module source; no optimizer/EMA copy/loss buffers included."
+  }
+]

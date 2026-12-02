@@ -1,0 +1,589 @@
+Logging to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/training.log
+scenario 1/15: O1_3p5
+
+Basestation 4
+
+UE-BS Channels
+
+
+Generated AD domain channels: True
+
+
+scenario 2/15: Boston5G_3p5
+
+Basestation 1
+
+UE-BS Channels
+
+
+Generated AD domain channels: True
+
+
+scenario 3/15: asu_campus1
+
+Basestation 1
+
+UE-BS Channels
+
+
+Generated AD domain channels: True
+
+
+scenario 4/15: city_0_newyork
+
+Basestation 1
+
+UE-BS Channels
+
+
+Generated AD domain channels: True
+
+
+scenario 5/15: city_1_losangeles
+
+Basestation 1
+
+UE-BS Channels
+
+
+Generated AD domain channels: True
+
+
+scenario 6/15: city_2_chicago
+
+Basestation 1
+
+UE-BS Channels
+
+
+Generated AD domain channels: True
+
+
+scenario 7/15: city_3_houston
+
+Basestation 1
+
+UE-BS Channels
+
+
+Generated AD domain channels: True
+
+
+scenario 8/15: city_4_phoenix
+
+Basestation 1
+
+UE-BS Channels
+
+
+Generated AD domain channels: True
+
+
+scenario 9/15: city_5_philadelphia
+
+Basestation 1
+
+UE-BS Channels
+
+
+Generated AD domain channels: True
+
+
+scenario 10/15: city_6_miami
+
+Basestation 1
+
+UE-BS Channels
+
+
+Generated AD domain channels: True
+
+
+scenario 11/15: city_8_dallas
+
+Basestation 1
+
+UE-BS Channels
+
+
+Generated AD domain channels: True
+
+
+scenario 12/15: city_9_sanfrancisco
+
+Basestation 1
+
+UE-BS Channels
+
+
+Generated AD domain channels: True
+
+
+scenario 13/15: city_10_austin
+
+Basestation 1
+
+UE-BS Channels
+
+
+Generated AD domain channels: True
+
+
+scenario 14/15: city_13_columbus
+
+Basestation 1
+
+UE-BS Channels
+
+
+Generated AD domain channels: True
+
+
+scenario 15/15: city_17_seattle
+
+Basestation 1
+
+UE-BS Channels
+
+
+Generated AD domain channels: True
+
+
+Train samples: 799709, Validation samples: 228488, Test samples: 114245
+Epoch 1/100
+Training Loss: 0.5227
+Learning rate adjusted to 1.00e-04
+Validation Loss: 0.2819
+Best model saved at epoch 1 with validation loss 0.2819
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 2/100
+Training Loss: 0.2729
+Learning rate adjusted to 1.00e-04
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 3/100
+Training Loss: 0.2189
+Learning rate adjusted to 1.00e-04
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 4/100
+Training Loss: 0.1914
+Learning rate adjusted to 1.00e-04
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 5/100
+Training Loss: 0.1733
+Learning rate adjusted to 1.00e-04
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 6/100
+Training Loss: 0.1610
+Learning rate adjusted to 1.00e-04
+Validation Loss: 0.1328
+Best model saved at epoch 6 with validation loss 0.1328
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 7/100
+Training Loss: 0.1507
+Learning rate adjusted to 1.00e-04
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 8/100
+Training Loss: 0.1431
+Learning rate adjusted to 1.00e-04
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 9/100
+Training Loss: 0.1366
+Learning rate adjusted to 1.00e-04
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 10/100
+Training Loss: 0.1320
+Learning rate adjusted to 9.00e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 11/100
+Training Loss: 0.1242
+Learning rate adjusted to 9.00e-05
+Validation Loss: 0.1128
+Best model saved at epoch 11 with validation loss 0.1128
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 12/100
+Training Loss: 0.1206
+Learning rate adjusted to 9.00e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 13/100
+Training Loss: 0.1168
+Learning rate adjusted to 9.00e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 14/100
+Training Loss: 0.1139
+Learning rate adjusted to 9.00e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 15/100
+Training Loss: 0.1109
+Learning rate adjusted to 9.00e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 16/100
+Training Loss: 0.1078
+Learning rate adjusted to 9.00e-05
+Validation Loss: 0.1008
+Best model saved at epoch 16 with validation loss 0.1008
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 17/100
+Training Loss: 0.1057
+Learning rate adjusted to 9.00e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 18/100
+Training Loss: 0.1034
+Learning rate adjusted to 9.00e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 19/100
+Training Loss: 0.1014
+Learning rate adjusted to 9.00e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 20/100
+Training Loss: 0.0999
+Learning rate adjusted to 8.10e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 21/100
+Training Loss: 0.0962
+Learning rate adjusted to 8.10e-05
+Validation Loss: 0.0941
+Best model saved at epoch 21 with validation loss 0.0941
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 22/100
+Training Loss: 0.0939
+Learning rate adjusted to 8.10e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 23/100
+Training Loss: 0.0925
+Learning rate adjusted to 8.10e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 24/100
+Training Loss: 0.0914
+Learning rate adjusted to 8.10e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 25/100
+Training Loss: 0.0901
+Learning rate adjusted to 8.10e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 26/100
+Training Loss: 0.0890
+Learning rate adjusted to 8.10e-05
+Validation Loss: 0.0870
+Best model saved at epoch 26 with validation loss 0.0870
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 27/100
+Training Loss: 0.0878
+Learning rate adjusted to 8.10e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 28/100
+Training Loss: 0.0860
+Learning rate adjusted to 8.10e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 29/100
+Training Loss: 0.0852
+Learning rate adjusted to 8.10e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 30/100
+Training Loss: 0.0845
+Learning rate adjusted to 7.29e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 31/100
+Training Loss: 0.0817
+Learning rate adjusted to 7.29e-05
+Validation Loss: 0.0845
+Best model saved at epoch 31 with validation loss 0.0845
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 32/100
+Training Loss: 0.0808
+Learning rate adjusted to 7.29e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 33/100
+Training Loss: 0.0806
+Learning rate adjusted to 7.29e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 34/100
+Training Loss: 0.0793
+Learning rate adjusted to 7.29e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 35/100
+Training Loss: 0.0781
+Learning rate adjusted to 7.29e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 36/100
+Training Loss: 0.0776
+Learning rate adjusted to 7.29e-05
+Validation Loss: 0.0805
+Best model saved at epoch 36 with validation loss 0.0805
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 37/100
+Training Loss: 0.0770
+Learning rate adjusted to 7.29e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 38/100
+Training Loss: 0.0764
+Learning rate adjusted to 7.29e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 39/100
+Training Loss: 0.0759
+Learning rate adjusted to 7.29e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 40/100
+Training Loss: 0.0752
+Learning rate adjusted to 6.56e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 41/100
+Training Loss: 0.0734
+Learning rate adjusted to 6.56e-05
+Validation Loss: 0.0763
+Best model saved at epoch 41 with validation loss 0.0763
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 42/100
+Training Loss: 0.0721
+Learning rate adjusted to 6.56e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 43/100
+Training Loss: 0.0716
+Learning rate adjusted to 6.56e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 44/100
+Training Loss: 0.0706
+Learning rate adjusted to 6.56e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 45/100
+Training Loss: 0.0709
+Learning rate adjusted to 6.56e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 46/100
+Training Loss: 0.0702
+Learning rate adjusted to 6.56e-05
+Validation Loss: 0.0771
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 47/100
+Training Loss: 0.0697
+Learning rate adjusted to 6.56e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 48/100
+Training Loss: 0.0689
+Learning rate adjusted to 6.56e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 49/100
+Training Loss: 0.0688
+Learning rate adjusted to 6.56e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 50/100
+Training Loss: 0.0682
+Learning rate adjusted to 5.90e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 51/100
+Training Loss: 0.0665
+Learning rate adjusted to 5.90e-05
+Validation Loss: 0.0786
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 52/100
+Training Loss: 0.0661
+Learning rate adjusted to 5.90e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 53/100
+Training Loss: 0.0659
+Learning rate adjusted to 5.90e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 54/100
+Training Loss: 0.0650
+Learning rate adjusted to 5.90e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 55/100
+Training Loss: 0.0647
+Learning rate adjusted to 5.90e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 56/100
+Training Loss: 0.0646
+Learning rate adjusted to 5.90e-05
+Validation Loss: 0.0714
+Best model saved at epoch 56 with validation loss 0.0714
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 57/100
+Training Loss: 0.0639
+Learning rate adjusted to 5.90e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 58/100
+Training Loss: 0.0637
+Learning rate adjusted to 5.90e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 59/100
+Training Loss: 0.0638
+Learning rate adjusted to 5.90e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 60/100
+Training Loss: 0.0639
+Learning rate adjusted to 5.31e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 61/100
+Training Loss: 0.0622
+Learning rate adjusted to 5.31e-05
+Validation Loss: 0.0701
+Best model saved at epoch 61 with validation loss 0.0701
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 62/100
+Training Loss: 0.0612
+Learning rate adjusted to 5.31e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 63/100
+Training Loss: 0.0612
+Learning rate adjusted to 5.31e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 64/100
+Training Loss: 0.0612
+Learning rate adjusted to 5.31e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 65/100
+Training Loss: 0.0605
+Learning rate adjusted to 5.31e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 66/100
+Training Loss: 0.0604
+Learning rate adjusted to 5.31e-05
+Validation Loss: 0.0693
+Best model saved at epoch 66 with validation loss 0.0693
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 67/100
+Training Loss: 0.0602
+Learning rate adjusted to 5.31e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 68/100
+Training Loss: 0.0599
+Learning rate adjusted to 5.31e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 69/100
+Training Loss: 0.0600
+Learning rate adjusted to 5.31e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 70/100
+Training Loss: 0.0593
+Learning rate adjusted to 4.78e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 71/100
+Training Loss: 0.0588
+Learning rate adjusted to 4.78e-05
+Validation Loss: 0.0672
+Best model saved at epoch 71 with validation loss 0.0672
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 72/100
+Training Loss: 0.0582
+Learning rate adjusted to 4.78e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 73/100
+Training Loss: 0.0575
+Learning rate adjusted to 4.78e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 74/100
+Training Loss: 0.0573
+Learning rate adjusted to 4.78e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 75/100
+Training Loss: 0.0572
+Learning rate adjusted to 4.78e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 76/100
+Training Loss: 0.0568
+Learning rate adjusted to 4.78e-05
+Validation Loss: 0.0662
+Best model saved at epoch 76 with validation loss 0.0662
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 77/100
+Training Loss: 0.0568
+Learning rate adjusted to 4.78e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 78/100
+Training Loss: 0.0566
+Learning rate adjusted to 4.78e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 79/100
+Training Loss: 0.0564
+Learning rate adjusted to 4.78e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 80/100
+Training Loss: 0.0562
+Learning rate adjusted to 4.30e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 81/100
+Training Loss: 0.0550
+Learning rate adjusted to 4.30e-05
+Validation Loss: 0.0665
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 82/100
+Training Loss: 0.0548
+Learning rate adjusted to 4.30e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 83/100
+Training Loss: 0.0547
+Learning rate adjusted to 4.30e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 84/100
+Training Loss: 0.0547
+Learning rate adjusted to 4.30e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 85/100
+Training Loss: 0.0547
+Learning rate adjusted to 4.30e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 86/100
+Training Loss: 0.0543
+Learning rate adjusted to 4.30e-05
+Validation Loss: 0.0652
+Best model saved at epoch 86 with validation loss 0.0652
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 87/100
+Training Loss: 0.0541
+Learning rate adjusted to 4.30e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 88/100
+Training Loss: 0.0537
+Learning rate adjusted to 4.30e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 89/100
+Training Loss: 0.0542
+Learning rate adjusted to 4.30e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 90/100
+Training Loss: 0.0537
+Learning rate adjusted to 3.87e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 91/100
+Training Loss: 0.0531
+Learning rate adjusted to 3.87e-05
+Validation Loss: 0.0661
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 92/100
+Training Loss: 0.0525
+Learning rate adjusted to 3.87e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 93/100
+Training Loss: 0.0525
+Learning rate adjusted to 3.87e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 94/100
+Training Loss: 0.0526
+Learning rate adjusted to 3.87e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 95/100
+Training Loss: 0.0524
+Learning rate adjusted to 3.87e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 96/100
+Training Loss: 0.0518
+Learning rate adjusted to 3.87e-05
+Validation Loss: 0.0639
+Best model saved at epoch 96 with validation loss 0.0639
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 97/100
+Training Loss: 0.0523
+Learning rate adjusted to 3.87e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 98/100
+Training Loss: 0.0522
+Learning rate adjusted to 3.87e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 99/100
+Training Loss: 0.0518
+Learning rate adjusted to 3.87e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Epoch 100/100
+Training Loss: 0.0514
+Learning rate adjusted to 3.49e-05
+Model saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/last.pth
+Loss curve saved to /home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/loss_curve.png

@@ -1,0 +1,126 @@
+{
+  "audit_date": "2026-11-09",
+  "note": "Public source snapshots fetched from main; hashes identify local snapshots, not pinned upstream commits. Not a runnable checkout.",
+  "files": [
+    {
+      "file": "LWLM__README.md",
+      "sha256": "60f9fcaa5d4f3accd222d5305471f5c38709deb5b1770e7240cd713f94194dd4",
+      "bytes": 4978
+    },
+    {
+      "file": "LWLM__data_gen_test.py",
+      "sha256": "11a37de4dd5a98e1aafcf15d859dc554ee5977320418619faaf312f573242dce",
+      "bytes": 2333
+    },
+    {
+      "file": "LWLM__data_gen_train.py",
+      "sha256": "48cac13f6d1f5b69b540c9135ce21667f9b06379ab99486ba13bd704336dd8ef",
+      "bytes": 2759
+    },
+    {
+      "file": "LWLM__dataload.py",
+      "sha256": "1c55428981601a1de405dc503c9585149fa0bd3a9bf75f92c2047be4d1ceb0be",
+      "bytes": 18211
+    },
+    {
+      "file": "LWLM__train_model.py",
+      "sha256": "d78d327a75a97a3190a27a9169589e2df8fd8b2955946703e993337135743459",
+      "bytes": 6607
+    },
+    {
+      "file": "LWM_official__input_preprocess.py",
+      "sha256": "206a89ec182ea534d18db82c70db569ccf308d9e57a0da05225773511eac7dd2",
+      "bytes": 13485
+    },
+    {
+      "file": "LWM_official__lwm_model.py",
+      "sha256": "b8cbfcade602e154f97898b5709e661c708f900f9168ca71fea4cbbaed218e36",
+      "bytes": 5029
+    },
+    {
+      "file": "SWiT__ChannelTransformationModule.py",
+      "sha256": "f8bd5127538dd667407706493eb9f8829247700bccadeeb6cab8d9783a952eb1",
+      "bytes": 21273
+    },
+    {
+      "file": "SWiT__config.json",
+      "sha256": "905b22e91236c694ea1d333711b7354accb49019d5b2e9c08247bd86d139a34e",
+      "bytes": 1031
+    },
+    {
+      "file": "SWiT__model_transformer.py",
+      "sha256": "7dffe9bb7caea0c1dd103b6dcfea614b346ee931ee143c3a6b222ba41b410eaa",
+      "bytes": 16738
+    },
+    {
+      "file": "SWiT__tester.py",
+      "sha256": "754d522f69971240c1c69606e565a1382b4c97f7db9c6af37bc1be5a79a29767",
+      "bytes": 29541
+    },
+    {
+      "file": "WiFo-2__DataLoader.py",
+      "sha256": "bad038da6839a11296f3cf97b28386c0c402b5a7cd00ba1b371ce66ffdba08b4",
+      "bytes": 2843
+    },
+    {
+      "file": "WiFo-2__README.md",
+      "sha256": "d5c6a5f8819c785aafc676a53a2a545453d1e84ff30346ea11ef333ab28d89f0",
+      "bytes": 6897
+    },
+    {
+      "file": "WiFo-2__dataset__README.md",
+      "sha256": "48e12669bbc8618e6a05b09a915b7cfb73273af8a95516d2be8c0be9b17d0f1c",
+      "bytes": 447
+    },
+    {
+      "file": "WiFo-2__experiments__README.md",
+      "sha256": "2187d9074679c0a1d0e9a9aa95cec16c72508c405134ff83505b560a65b15680",
+      "bytes": 711
+    },
+    {
+      "file": "WiFo-2__main.py",
+      "sha256": "b3794f45028420ef800fdda051e6932aa2260c51a61e72f2299b1f4fc8687ef4",
+      "bytes": 3975
+    },
+    {
+      "file": "WiFo-2__model.py",
+      "sha256": "753bba5c4502373e9ace6efda1925547b0550470e473b26077f651cecc637680",
+      "bytes": 47044
+    },
+    {
+      "file": "WiFo__Embed.py",
+      "sha256": "684d8ae9fa16a69183ee2e7046b73e120fc9caf8f3a19004841565700289075b",
+      "bytes": 7608
+    },
+    {
+      "file": "WiFo__README.md",
+      "sha256": "0525509845ff7e8dd4df2018b2c30f7438a35c5ae6c1d58de335b99e704c0e31",
+      "bytes": 2566
+    },
+    {
+      "file": "WiFo__src__DataLoader.py",
+      "sha256": "3dbb2ce79e4531fc6ac3a9f6713076e50d3d09913ee8f80cd5104bb36c071560",
+      "bytes": 1434
+    },
+    {
+      "file": "WiFo__src__main.py",
+      "sha256": "af1246930d895c9b56acf34d19d226a9e2e4c94f8b96bd3c61ba68245b5d0d07",
+      "bytes": 3561
+    },
+    {
+      "file": "WiFo__src__model.py",
+      "sha256": "86e70a73b923e4116b7225bac6ae4e38e0433ef06aad04c1ae47ae3775c7ca49",
+      "bytes": 22910
+    },
+    {
+      "file": "WiFo_paper.pdf",
+      "sha256": "2e0eb828d45d65aa6076f72632f698940bd8d1bfcb1e88d53f5d1745d4ed68b1",
+      "bytes": 3924017
+    },
+    {
+      "file": "WiFo_paper.txt",
+      "sha256": "8a47933f633277a642e8388f2468708ee7add983910e215ae3d6405b35ac2f15",
+      "bytes": 60481
+    }
+  ]
+}

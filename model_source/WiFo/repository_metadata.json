@@ -1,0 +1,87 @@
+{
+  "_id": "67e67bab7aa3f12a4c1d1cfd",
+  "id": "liuboxun/WiFo",
+  "private": false,
+  "tags": [
+    "license:apache-2.0",
+    "region:us"
+  ],
+  "downloads": 0,
+  "likes": 1,
+  "modelId": "liuboxun/WiFo",
+  "author": "liuboxun",
+  "sha": "8168bb2fc595558a436f40d63f6cbae06a0d19e5",
+  "lastModified": "2025-05-07T02:37:18.000Z",
+  "gated": false,
+  "disabled": false,
+  "model-index": null,
+  "config": {},
+  "cardData": {
+    "license": "apache-2.0"
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      "size": 1519
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "7b95401dc46245ac339fc25059d4a56d90b4cde5",
+      "size": 31
+    },
+    {
+      "rfilename": "wifo_base.pkl",
+      "blobId": "6d93c470e71203f0efa40938a4849e1014a30c84",
+      "size": 86445555,
+      "lfs": {
+        "sha256": "5681e6dfbe3ebd358b01510f476b18a25a6616dcb5b88a31595b288aeba22fce",
+        "size": 86445555,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "wifo_large.pkl",
+      "blobId": "dc762ffef24740c68b1d16faa98ecd27cee77085",
+      "size": 344450707,
+      "lfs": {
+        "sha256": "b95aa1edb6468d4a544bcaa2992861001d25e36cf5c30bba50c881ad009f6ba6",
+        "size": 344450707,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "wifo_little.pkl",
+      "blobId": "112d6e8287d9c672600c538839e7d6e3e36e686d",
+      "size": 5785139,
+      "lfs": {
+        "sha256": "02633aceba7ae8931763772899a4529364f7734527b51558949c4433af60a3d5",
+        "size": 5785139,
+        "pointerSize": 132
+      }
+    },
+    {
+      "rfilename": "wifo_small.pkl",
+      "blobId": "b4f07efdaf811de5ac34b81211153546ea03bf58",
+      "size": 22055411,
+      "lfs": {
+        "sha256": "d3b9163dbb13b17a44e561416a8d7c6982112e9be481f177f5698006b18a1fbb",
+        "size": 22055411,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "wifo_tiny.pkl",
+      "blobId": "cea3d227abc1adc03ef06d4d2767e482def4c53d",
+      "size": 1631475,
+      "lfs": {
+        "sha256": "b4db5bbeede86185f7c67915ad243c715563ac576d5636a313fbe376ad5366b2",
+        "size": 1631475,
+        "pointerSize": 132
+      }
+    }
+  ],
+  "spaces": [],
+  "createdAt": "2025-03-28T10:36:27.000Z",
+  "usedStorage": 460368287
+}

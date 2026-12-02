@@ -1,0 +1,39 @@
+{
+  "validated_implementation_hash": "21a28e5fe81d",
+  "legacy_implementation_hashes": [
+    "431caea03a83",
+    "32167fd32672",
+    "0cc0cac01b1b"
+  ],
+  "unchanged_scientific_files": [
+    "tasks.py",
+    "data.py",
+    "models/backbones/__init__.py",
+    "models/backbones/compat.py",
+    "models/backbones/lwm11_original.py",
+    "models/backbones/lwm_original.py",
+    "models/backbones/lwma_original.py",
+    "models/backbones/swit_original.py",
+    "models/backbones/wifo_blocks.py",
+    "models/backbones/wifo_embed.py",
+    "sources/__init__.py",
+    "sources/channel.py",
+    "sources/deepmimo.py",
+    "sources/quadriga.py",
+    "models/lwm.py",
+    "models/lwma.py",
+    "models/wifo.py",
+    "models/swit.py"
+  ],
+  "validation": [
+    "tests/test_layer_cache.py",
+    "cache_gpu_validation.json",
+    "new_model_validation.json",
+    "tests/test_downstream_scan.py: interrupted directory without status.json",
+    "tests/test_sionna_determinism.py",
+    "sionna_determinism_validation.json"
+  ],
+  "scope": "Only matching complete scene/configurations; no changes to labels, model preprocessing, FP32, probe optimizer or PCA algorithm",
+  "sionna_data_revision": "deterministic solver + exact canonical path order; new dataset ID and manifest; legacy Munich data not reused",
+  "deepmimo_generator_unchanged": true
+}

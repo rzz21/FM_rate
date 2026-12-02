@@ -1,0 +1,362 @@
+{
+  "city_0_newyork": {
+    "n_ant_bs": 8,
+    "n_subcarriers": 32
+  },
+  "city_1_losangeles": {
+    "n_ant_bs": 8,
+    "n_subcarriers": 64
+  },
+  "city_2_chicago": {
+    "n_ant_bs": 8,
+    "n_subcarriers": 128
+  },
+  "city_3_houston": {
+    "n_ant_bs": 8,
+    "n_subcarriers": 256
+  },
+  "city_4_phoenix": {
+    "n_ant_bs": 8,
+    "n_subcarriers": 512
+  },
+  "city_5_philadelphia": {
+    "n_ant_bs": 8,
+    "n_subcarriers": 1024
+  },
+  "city_6_miami": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 32
+  },
+  "city_7_sandiego": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 64
+  },
+  "city_8_dallas": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 128
+  },
+  "city_9_sanfrancisco": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 256
+  },
+  "city_10_austin": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 512
+  },
+  "city_11_santaclara": {
+    "n_ant_bs": 32,
+    "n_subcarriers": 32
+  },
+  "city_12_fortworth": {
+    "n_ant_bs": 32,
+    "n_subcarriers": 64
+  },
+  "city_13_columbus": {
+    "n_ant_bs": 32,
+    "n_subcarriers": 128
+  },
+  "city_14_charlotte": {
+    "n_ant_bs": 32,
+    "n_subcarriers": 256
+  },
+  "city_15_indianapolis": {
+    "n_ant_bs": 64,
+    "n_subcarriers": 32
+  },
+  "city_16_sanfrancisco": {
+    "n_ant_bs": 64,
+    "n_subcarriers": 64
+  },
+  "city_17_seattle": {
+    "n_ant_bs": 64,
+    "n_subcarriers": 128
+  },
+  "city_18_denver": {
+    "n_ant_bs": 128,
+    "n_subcarriers": 32
+  },
+  "city_19_oklahoma": {
+    "n_ant_bs": 128,
+    "n_subcarriers": 64
+  },
+  "asu_campus1_v1": {
+    "n_ant_bs": 8,
+    "n_subcarriers": 32
+  },
+  "asu_campus1_v2": {
+    "n_ant_bs": 8,
+    "n_subcarriers": 64
+  },
+  "asu_campus1_v3": {
+    "n_ant_bs": 8,
+    "n_subcarriers": 128
+  },
+  "asu_campus1_v4": {
+    "n_ant_bs": 8,
+    "n_subcarriers": 256
+  },
+  "asu_campus1_v5": {
+    "n_ant_bs": 8,
+    "n_subcarriers": 512
+  },
+  "asu_campus1_v6": {
+    "n_ant_bs": 8,
+    "n_subcarriers": 1024
+  },
+  "asu_campus1_v7": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 32
+  },
+  "asu_campus1_v8": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 64
+  },
+  "asu_campus1_v9": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 128
+  },
+  "asu_campus1_v10": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 256
+  },
+  "asu_campus1_v11": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 512
+  },
+  "asu_campus1_v12": {
+    "n_ant_bs": 32,
+    "n_subcarriers": 32
+  },
+  "asu_campus1_v13": {
+    "n_ant_bs": 32,
+    "n_subcarriers": 64
+  },
+  "asu_campus1_v14": {
+    "n_ant_bs": 32,
+    "n_subcarriers": 128
+  },
+  "asu_campus1_v15": {
+    "n_ant_bs": 32,
+    "n_subcarriers": 256
+  },
+  "asu_campus1_v16": {
+    "n_ant_bs": 64,
+    "n_subcarriers": 32
+  },
+  "asu_campus1_v17": {
+    "n_ant_bs": 64,
+    "n_subcarriers": 64
+  },
+  "asu_campus1_v18": {
+    "n_ant_bs": 64,
+    "n_subcarriers": 128
+  },
+  "asu_campus1_v19": {
+    "n_ant_bs": 128,
+    "n_subcarriers": 32
+  },
+  "asu_campus1_v20": {
+    "n_ant_bs": 128,
+    "n_subcarriers": 64
+  },
+  "Boston5G_3p5_v1": {
+    "n_ant_bs": 8,
+    "n_subcarriers": 32
+  },
+  "Boston5G_3p5_v2": {
+    "n_ant_bs": 8,
+    "n_subcarriers": 64
+  },
+  "Boston5G_3p5_v3": {
+    "n_ant_bs": 8,
+    "n_subcarriers": 128
+  },
+  "Boston5G_3p5_v4": {
+    "n_ant_bs": 8,
+    "n_subcarriers": 256
+  },
+  "Boston5G_3p5_v5": {
+    "n_ant_bs": 8,
+    "n_subcarriers": 512
+  },
+  "Boston5G_3p5_v6": {
+    "n_ant_bs": 8,
+    "n_subcarriers": 1024
+  },
+  "Boston5G_3p5_v7": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 32
+  },
+  "Boston5G_3p5_v8": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 64
+  },
+  "Boston5G_3p5_v9": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 128
+  },
+  "Boston5G_3p5_v10": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 256
+  },
+  "Boston5G_3p5_v11": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 512
+  },
+  "Boston5G_3p5_v12": {
+    "n_ant_bs": 32,
+    "n_subcarriers": 32
+  },
+  "Boston5G_3p5_v13": {
+    "n_ant_bs": 32,
+    "n_subcarriers": 64
+  },
+  "Boston5G_3p5_v14": {
+    "n_ant_bs": 32,
+    "n_subcarriers": 128
+  },
+  "Boston5G_3p5_v15": {
+    "n_ant_bs": 32,
+    "n_subcarriers": 256
+  },
+  "Boston5G_3p5_v16": {
+    "n_ant_bs": 64,
+    "n_subcarriers": 32
+  },
+  "Boston5G_3p5_v17": {
+    "n_ant_bs": 64,
+    "n_subcarriers": 64
+  },
+  "Boston5G_3p5_v18": {
+    "n_ant_bs": 64,
+    "n_subcarriers": 128
+  },
+  "Boston5G_3p5_v19": {
+    "n_ant_bs": 128,
+    "n_subcarriers": 32
+  },
+  "Boston5G_3p5_v20": {
+    "n_ant_bs": 128,
+    "n_subcarriers": 64
+  },
+  "O1_3p5_v1": {
+    "n_ant_bs": 8,
+    "n_subcarriers": 32
+  },
+  "O1_3p5_v2": {
+    "n_ant_bs": 8,
+    "n_subcarriers": 64
+  },
+  "O1_3p5_v3": {
+    "n_ant_bs": 8,
+    "n_subcarriers": 128
+  },
+  "O1_3p5_v4": {
+    "n_ant_bs": 8,
+    "n_subcarriers": 256
+  },
+  "O1_3p5_v5": {
+    "n_ant_bs": 8,
+    "n_subcarriers": 512
+  },
+  "O1_3p5_v6": {
+    "n_ant_bs": 8,
+    "n_subcarriers": 1024
+  },
+  "O1_3p5_v7": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 32
+  },
+  "O1_3p5_v8": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 64
+  },
+  "O1_3p5_v9": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 128
+  },
+  "O1_3p5_v10": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 256
+  },
+  "O1_3p5_v11": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 512
+  },
+  "O1_3p5_v12": {
+    "n_ant_bs": 32,
+    "n_subcarriers": 32
+  },
+  "O1_3p5_v13": {
+    "n_ant_bs": 32,
+    "n_subcarriers": 64
+  },
+  "O1_3p5_v14": {
+    "n_ant_bs": 32,
+    "n_subcarriers": 128
+  },
+  "O1_3p5_v15": {
+    "n_ant_bs": 32,
+    "n_subcarriers": 256
+  },
+  "O1_3p5_v16": {
+    "n_ant_bs": 64,
+    "n_subcarriers": 32
+  },
+  "O1_3p5_v17": {
+    "n_ant_bs": 64,
+    "n_subcarriers": 64
+  },
+  "O1_3p5_v18": {
+    "n_ant_bs": 64,
+    "n_subcarriers": 128
+  },
+  "O1_3p5_v19": {
+    "n_ant_bs": 128,
+    "n_subcarriers": 32
+  },
+  "O1_3p5_v20": {
+    "n_ant_bs": 128,
+    "n_subcarriers": 64
+  },
+  "city_0_newyork_v16x64": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 64
+  },
+  "city_1_losangeles_v16x64": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 64
+  },
+  "city_2_chicago_v16x64": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 64
+  },
+  "city_3_houston_v16x64": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 64
+  },
+  "city_4_phoenix_v16x64": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 64
+  },
+  "city_5_philadelphia_v16x64": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 64
+  },
+  "city_6_miami_v16x64": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 64
+  },
+  "city_7_sandiego_v16x64": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 64
+  },
+  "city_8_dallas_v16x64": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 64
+  },
+  "city_9_sanfrancisco_v16x64": {
+    "n_ant_bs": 16,
+    "n_subcarriers": 64
+  }
+}

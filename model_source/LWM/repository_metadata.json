@@ -1,0 +1,136 @@
+{
+  "_id": "66e4f6d6f567e3211f8cb9c0",
+  "id": "wi-lab/lwm",
+  "private": false,
+  "pipeline_tag": "feature-extraction",
+  "library_name": "transformers",
+  "tags": [
+    "transformers",
+    "wireless-communication",
+    "few-shot-learning",
+    "limited-data",
+    "feature-extraction",
+    "pytorch",
+    "dataset:DeepMIMO",
+    "arxiv:2411.08872",
+    "endpoints_compatible",
+    "region:us"
+  ],
+  "downloads": 112,
+  "likes": 6,
+  "modelId": "wi-lab/lwm",
+  "author": "wi-lab",
+  "sha": "3096624de46ebdd13c313559f787a84b888a905e",
+  "lastModified": "2025-04-12T20:40:18.000Z",
+  "gated": false,
+  "disabled": false,
+  "model-index": null,
+  "config": {
+    "architectures": [
+      "LWM"
+    ]
+  },
+  "cardData": {
+    "tags": [
+      "transformers",
+      "wireless-communication",
+      "few-shot-learning",
+      "limited-data",
+      "feature-extraction",
+      "pytorch"
+    ],
+    "datasets": [
+      "DeepMIMO"
+    ]
+  },
+  "transformersInfo": {
+    "auto_model": "LWM"
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "4ae2e5ba996d0e090c119f5fdc59f7bee547c9a3",
+      "size": 1569
+    },
+    {
+      "rfilename": ".gitignore",
+      "blobId": "d75b515875ca41efeb6871dc0684bc4cfc254ef6",
+      "size": 7
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "2eff8d7b8d1e1b914c9b05bc3a78c9cc80cccaaf",
+      "size": 19744
+    },
+    {
+      "rfilename": "config.json",
+      "blobId": "8bd872ed86659f30f85a68a577a5e262938dfb2a",
+      "size": 108
+    },
+    {
+      "rfilename": "inference.py",
+      "blobId": "59c2accf48b5ac23f4546abaf55955b9a2bf1304",
+      "size": 2548
+    },
+    {
+      "rfilename": "input_preprocess.py",
+      "blobId": "ec269a91df8e67da1ca0ea6cf6c3c94c32d7a999",
+      "size": 13485
+    },
+    {
+      "rfilename": "lwm_model.py",
+      "blobId": "1291ac32356c34463e84edf85939d82f6ff5f678",
+      "size": 5029
+    },
+    {
+      "rfilename": "lwm_paper.pdf",
+      "blobId": "8d66700f94ac107ca0e8747dccc09215c06cd645",
+      "size": 24724640,
+      "lfs": {
+        "sha256": "c0381fd31cd42dca17ad3d0a9e79e38b42dd413b41b66b0c0197523e84aaa40b",
+        "size": 24724640,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "model_weights.pth",
+      "blobId": "7de5ed94ae8b4dfc245bb685f0ce479b902840bb",
+      "size": 2509918,
+      "lfs": {
+        "sha256": "838d9f35e9e1bfd46e4c3212d00fa069f5ea02a93c0f807d25399e755b2eebbc",
+        "size": 2509918,
+        "pointerSize": 132
+      }
+    },
+    {
+      "rfilename": "tutorial.py",
+      "blobId": "8b76a4d11ee538d54196eddb41dca02a0f7e89dd",
+      "size": 11559
+    },
+    {
+      "rfilename": "utils.py",
+      "blobId": "90f9765b55c9077cdd2ab0d1b9c3fc585a312c8a",
+      "size": 12237
+    },
+    {
+      "rfilename": "utils/pretraining.py",
+      "blobId": "2a0cacd77191c1eead1f154f31e86f09b8e04c7c",
+      "size": 7422
+    },
+    {
+      "rfilename": "utils/res1dcnn.py",
+      "blobId": "39f80c0322c89c2d7d853c0eb6b70029ad53a257",
+      "size": 11849
+    },
+    {
+      "rfilename": "utils/robust_bf.py",
+      "blobId": "98c3ac812f2f1d5d698123606bb0ed362d33ff06",
+      "size": 2700
+    }
+  ],
+  "spaces": [
+    "wi-lab/lwm-interactive-demo"
+  ],
+  "createdAt": "2024-09-14T02:37:10.000Z",
+  "usedStorage": 28842018
+}

@@ -1,0 +1,8 @@
+{
+  "mae_official_encoder_max_abs_error": 0.0,
+  "mae_original_encoder_parameters": 85648128,
+  "mae_full_checkpoint_elements": 111656704,
+  "clip_official_backbone_max_abs_error": 0.0,
+  "clip_encoder_parameters": 23504896,
+  "clip_full_parameters": 49372673
+}

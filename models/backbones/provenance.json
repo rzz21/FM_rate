@@ -1,0 +1,34 @@
+[
+  {
+    "source": "/home/zhizhen/FM_rate/model_source/LWM/lwm_model.py",
+    "copy": "lwm_original.py",
+    "sha256": "b8cbfcade602e154f97898b5709e661c708f900f9168ca71fea4cbbaed218e36"
+  },
+  {
+    "source": "/home/zhizhen/FM_rate/model_source/LWM1.1/lwm_model.py",
+    "copy": "lwm11_original.py",
+    "sha256": "472373a08c22c107a6135e5637fd0f92310789af5faa4e6d586e31f32de0aae5"
+  },
+  {
+    "source": "/home/zhizhen/FM_rate/model_source/LWMa/lwm_model.py",
+    "copy": "lwma_original.py",
+    "sha256": "6b8bd6de94597cb4cc3e7359e66763e74fe04baa7e934efff300c626f5ed214a"
+  },
+  {
+    "source": "/home/zhizhen/FM_rate/model_source/WiFo/source/Embed.py",
+    "copy": "wifo_embed.py",
+    "sha256": "684d8ae9fa16a69183ee2e7046b73e120fc9caf8f3a19004841565700289075b"
+  },
+  {
+    "source": "/home/zhizhen/FM_rate/model_source/SWiT/source/models/model_transformer.py",
+    "copy": "swit_original.py",
+    "source_sha256": "7dffe9bb7caea0c1dd103b6dcfea614b346ee931ee143c3a6b222ba41b410eaa",
+    "adaptation": "Selected encoder definitions; local imports/initialization only"
+  },
+  {
+    "source": "/home/zhizhen/FM_rate/model_source/WiFo/source/src/model.py",
+    "copy": "wifo_blocks.py",
+    "source_sha256": "86e70a73b923e4116b7225bac6ae4e38e0433ef06aad04c1ae47ae3775c7ca49",
+    "adaptation": "Selected encoder definitions; local imports/initialization only"
+  }
+]

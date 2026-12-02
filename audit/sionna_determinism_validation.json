@@ -1,0 +1,30 @@
+{
+  "device_visibility": "1",
+  "samples": 256,
+  "independent_workers": [
+    {
+      "attempt": 0,
+      "hash": "d9d55fa01e1fcd4875ca8752728c58b0b4dccef25e53cfca385be7ead00891d1",
+      "dataset_id": "sionna_munich_17e4144b2f88",
+      "seconds": 11.442320346832275,
+      "counts": {
+        "train": 142,
+        "val": 54,
+        "test": 36
+      }
+    },
+    {
+      "attempt": 1,
+      "hash": "d9d55fa01e1fcd4875ca8752728c58b0b4dccef25e53cfca385be7ead00891d1",
+      "dataset_id": "sionna_munich_17e4144b2f88",
+      "seconds": 5.462763547897339,
+      "counts": {
+        "train": 142,
+        "val": 54,
+        "test": 36
+      }
+    }
+  ],
+  "legacy_manifest_preserved": true,
+  "method": "PathSolver(deterministic=True), exact per-receiver lexicographic path order; no rounding"
+}

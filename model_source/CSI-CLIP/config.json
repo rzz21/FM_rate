@@ -1,0 +1,11 @@
+{
+  "architecture": "csi-clip-resnet50",
+  "embed_dim": 256,
+  "input_channels": 2,
+  "input_size": [
+    256,
+    256
+  ],
+  "normalization": "per-sample, per-channel min-max normalization",
+  "source_domain": "DeepMIMO"
+}

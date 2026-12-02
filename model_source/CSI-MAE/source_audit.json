@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/GREAT-ISAC/CSI-MAE",
+  "observed_revision": "22e7761e1d0943dae03ab380c907ffec91dd6b62",
+  "source_files": {
+    "CSI-MAE__models_vit.py": "a5126734e51334fc20fdcf2b44c3d6170d4bd0a3ee5e694adac747100c772fc0",
+    "CSI-MAE__util__pos_embed.py": "b04240613817f3670c3c06db52eb995f28b61089b8b52b7654025205b889804e",
+    "CSI-MAE__dataset.py": "e9c03484592cc1894004724697d779c73d66bf2f8beb1387f567d2a063fa0e5b",
+    "CSI-MAE__models_mae.py": "2d510eb465f0141bbb14054f7381ebfd569f5a089a10d6138b1ae12d2b878efa",
+    "CSI-MAE__models_generate.py": "36aadb83b40e1b2b5ad23b73f2c36517d9b587f91eaafe16f634ad0846bc9d05"
+  }
+}

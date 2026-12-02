@@ -1,0 +1,43 @@
+.venv*/
+__pycache__/
+outputs/
+data/*/
+
+# Python / editor / local environment artifacts
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+*.swp
+*.swo
+.env
+.env.*
+!.env.example
+
+# All pretrained weights stay local (including unused sizes/checkpoints).
+# Keep source, licenses, download manifests and parameter documentation.
+/model_source/**/*.pth
+/model_source/**/*.pt
+/model_source/**/*.pkl
+/model_source/**/*.ckpt
+/model_source/**/*.safetensors
+/model_source/**/*.bin
+
+# Research-only downloads and local investigation artifacts
+/demystifying_audit/
+/data_protocol_audit/
+/model_source/**/*.pdf
+/model_source/**/paper.txt
+/model_source/**/WiFo_paper.txt
+/model_source/LWM1.1/website_bundle.js
+/source_audit/*paper.pdf
+/source_audit/*paper.txt
+/audit/*.zip
+/audit/resume_inventory.json
+
+# Models not included in the current evaluation; retain their source metadata.
+/model_source/LWLM/source/
+/source_audit/LWLM__*.py
+/source_audit/WiFo-2__*.py

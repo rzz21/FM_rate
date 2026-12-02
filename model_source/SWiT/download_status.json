@@ -1,0 +1,118 @@
+[
+  {
+    "name": "model_nlos_10800",
+    "url": "https://owncloud.tuwien.ac.at/index.php/s/3dvqqD2WZkA5bSV/download",
+    "dataset": "KUL-URA-NLOS",
+    "status": "failed",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "model_nlos_05400",
+    "url": "https://owncloud.tuwien.ac.at/index.php/s/bQZ1HrZmBisfaEa/download",
+    "dataset": "KUL-URA-NLOS",
+    "status": "failed",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "model_nlos_63k",
+    "url": "https://drive.google.com/file/d/1GWxpevuL9susuOXHSgp51wRSPigeNA64/view?usp=drive_link",
+    "dataset": "KUL-URA-NLOS",
+    "status": "downloaded",
+    "bytes": 186426736,
+    "file": "model_nlos_63k.pth"
+  },
+  {
+    "name": "model_nlos_9k_07500",
+    "url": "https://owncloud.tuwien.ac.at/index.php/s/bQZ1HrZmBisfaEa/download",
+    "dataset": "KUL-URA-NLOS (improved transferability for spot estimation)",
+    "status": "alias",
+    "alias_of": "model_nlos_05400"
+  },
+  {
+    "name": "model_los_dis_01080",
+    "url": "https://drive.google.com/uc?export=download&id=10Gpk_ulw1e7Gelh1CG2Frx5WczOnLkYv",
+    "dataset": "KUL-DIS-LOS",
+    "status": "downloaded",
+    "bytes": 220020308,
+    "file": "model_los_dis_01080.pth"
+  },
+  {
+    "name": "model_los_dis_01800",
+    "url": "https://drive.google.com/uc?export=download&id=1YryIaq_p1CPU43wDyFqHRl2GIkKtQyK",
+    "dataset": "KUL-DIS-LOS",
+    "status": "failed",
+    "error": "Failed to retrieve file url:\n\n\tCannot retrieve the public link of the file. You may need to change\n\tthe permission to 'Anyone with the link', or have had many accesses.\n\tCheck FAQ in https://github.com/wkentaro/gdown?tab=readme-ov-file#faq.\n\nYou may still be able to access the file from the browser:\n\n\thttps://drive.google.com/uc?id=1YryIaq_p1CPU43wDyFqHRl2GIkKtQyK\n\nbut Gdown can't. Please check connections and permissions."
+  },
+  {
+    "name": "model_los_dis_10800",
+    "url": "https://drive.google.com/uc?export=download&id=1gnt7FPq_k5ijbNghbf9fSKIBQR2BGGKB",
+    "dataset": "KUL-DIS-LOS",
+    "status": "downloaded",
+    "bytes": 220019208,
+    "file": "model_los_dis_10800.pth"
+  },
+  {
+    "name": "model_los_ula_01000",
+    "url": "https://drive.google.com/uc?export=download&id=1Nd4yzH4PObbFSGUkNG9rrHjo5kc37NoQ",
+    "dataset": "KUL-ULA-LOS",
+    "status": "downloaded",
+    "bytes": 220020308,
+    "file": "model_los_ula_01000.pth"
+  },
+  {
+    "name": "model_los_ula_02100",
+    "url": "https://drive.google.com/uc?export=download&id=1sT_0651s_vE8MCI3s5vM7-4xb2d9Cr7p",
+    "dataset": "KUL-ULA-LOS",
+    "status": "downloaded",
+    "bytes": 220020308,
+    "file": "model_los_ula_02100.pth"
+  },
+  {
+    "name": "model_los_ula_10800",
+    "url": "https://drive.google.com/uc?export=download&id=1aqFpltgvVhNsTweBEO9Uc9rvlDZXhDDd",
+    "dataset": "KUL-ULA-LOS",
+    "status": "downloaded",
+    "bytes": 220019272,
+    "file": "model_los_ula_10800.pth"
+  },
+  {
+    "name": "model_s_200_w_aug_R12k_01",
+    "url": "https://drive.google.com/uc?export=download&id=1sYCJmdIUaMsKGFK0DLajpHy9X0ukvyET",
+    "dataset": "S-200",
+    "status": "downloaded",
+    "bytes": 220019144,
+    "file": "model_s_200_w_aug_R12k_01.pth"
+  },
+  {
+    "name": "model_s_200_wo_aug_R12k_02",
+    "url": "https://drive.google.com/uc?export=download&id=1Icc70wZ1PMcTtQdZesf1ybU9zCxfgI8l",
+    "dataset": "S-200",
+    "status": "downloaded",
+    "bytes": 220020180,
+    "file": "model_s_200_wo_aug_R12k_02.pth"
+  },
+  {
+    "name": "model_s_200_w_aug_28k_03",
+    "url": "https://drive.google.com/uc?export=download&id=1t2ZJbJCDj0LdZlPK5OmJxtdg0RJ1Poe2",
+    "dataset": "S-200",
+    "status": "downloaded",
+    "bytes": 220019144,
+    "file": "model_s_200_w_aug_28k_03.pth"
+  },
+  {
+    "name": "model_hb_200_w_aug_28k_01",
+    "url": "https://drive.google.com/uc?export=download&id=13vlZHRqAL3QwN4HhmnmgfpjITXXBt2jb",
+    "dataset": "HB-200",
+    "status": "downloaded",
+    "bytes": 220020180,
+    "file": "model_hb_200_w_aug_28k_01.pth"
+  },
+  {
+    "name": "model_hb_200_w_aug_28k_02",
+    "url": "https://drive.google.com/uc?export=download&id=1KwM-Y_37pk8bti6rXxSjoB9f92bBNlyd",
+    "dataset": "HB-200",
+    "status": "downloaded",
+    "bytes": 220019144,
+    "file": "model_hb_200_w_aug_28k_02.pth"
+  }
+]

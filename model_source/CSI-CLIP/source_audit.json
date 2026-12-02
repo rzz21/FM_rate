@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/GREAT-ISAC/CSI-CLIP",
+  "observed_revision": "6a0b23cbb018565db8bee155800f18d2a7e8cb3f",
+  "source_files": {
+    "CSI-CLIP__downstream__models.py": "35e7157ef3f845c8829971873c50dd198e7b1791c42a6595fc08deb34f743447",
+    "CSI-CLIP__augmentations.py": "c08b56ad6b5646f821a5d8d320d49be8d95eae6bba865706a2bf72a86fd84eda",
+    "CSI-CLIP__dataset.py": "aebb1842973262e505514a2dc5fe375cb660ee6d6b164a56ea146aeea9791685",
+    "CSI-CLIP__downstream__datasets.py": "ec01a5a340b51e469f2a8f01a07b62880cdd72dfe0057fa26549f433adfafd3f",
+    "CSI-CLIP__model.py": "a9284bfd3a7b171af14de6a8f3061fa2d205dd16a09db09f0fee98f2304b9991",
+    "CSI-CLIP__load_pretrained.py": "a7529191c57fc084a557463fdfaae0d04f7f690efe752219ee81c93b6a2f7849"
+  }
+}

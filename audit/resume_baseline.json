@@ -1,0 +1,35 @@
+{
+  "source_files": {
+    "data.py": "3cacceaccbfc26845dbd3d896a2e0cb63f761ec3ad1ae582311002949739eaf4",
+    "downstream.py": "dbb915db18c25374d14c3322d04260f36adf0a7893cb03af2e7405af67340afd",
+    "features.py": "2a16e4b16853d4135d9287ea3e0d334ef8285342d57225115c45c96e5fb8f9be",
+    "generate_data.py": "0ffbf05121c17c4e14a01b87ddfbc5148857917b8ed118591c5ffce559e48d5c",
+    "memory_data.py": "3535e9bc4bdc3f7d968850bf38834c5396a21382f0edac489ac6f7621bd9cdb6",
+    "models/__init__.py": "442ed565d53f26db9488df29bd2f8f593bdde1adf5a7289de190903c8617a010",
+    "models/backbones/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/backbones/compat.py": "1a992e1564f878afd271b433dd7bda10abf3cd1da5f7965c6461af2e8800a16c",
+    "models/backbones/lwm11_original.py": "472373a08c22c107a6135e5637fd0f92310789af5faa4e6d586e31f32de0aae5",
+    "models/backbones/lwm_original.py": "b8cbfcade602e154f97898b5709e661c708f900f9168ca71fea4cbbaed218e36",
+    "models/backbones/lwma_original.py": "6b8bd6de94597cb4cc3e7359e66763e74fe04baa7e934efff300c626f5ed214a",
+    "models/backbones/swit_original.py": "ba184bdb7acbd8170acf15bccfb42e39e8c5f8c9b496fb76b38b4b06b9d45d7d",
+    "models/backbones/wifo_blocks.py": "43d809179bf50b45000abc264628e10da65e4f5c388d776deb0d02637614db96",
+    "models/backbones/wifo_embed.py": "684d8ae9fa16a69183ee2e7046b73e120fc9caf8f3a19004841565700289075b",
+    "models/common.py": "97026aead08d0456ba7c9c31579afda485b2f748c6660d55919d57306501375a",
+    "models/lwm.py": "1aa33997404dd0c26877c3aed94d7315a4c9c75e9bbb6b6a588bf9e0a04ffe49",
+    "models/lwma.py": "aad67d277a17c168ffec3129eea8c5169305f05656e7a80c565651c35765c93a",
+    "models/swit.py": "4364e0a2279b4d6cdc84c0e3d355fe2cb3153dee3945be9763379b2df7548961",
+    "models/wifo.py": "538bdcbbb8540dea7f3dcb688b82b735c1bab33ad1e14a2aa02d4067f7a29a45",
+    "probes.py": "9ee7e637596a929c5233923154dc28ec2aef6e32c8875bb402513212346bbf79",
+    "representation_analysis.py": "d945555b6fd11144e674f7b4b6cc050520a2cb043b2b04fd3151fda17cea05c8",
+    "sources/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sources/channel.py": "9806ca0c6501797a5571c2bc159b21f069867ab96828add7da8f531c72ffb67b",
+    "sources/deepmimo.py": "f61b50dd4362bacda54da1100dd57d474b2c567313c9c587b44bb5d431cfc5e1",
+    "sources/quadriga.py": "4509253127303fd26534465f57c4c348c38be862434165c8ff8df8727b3c39dc",
+    "sources/sionna.py": "233bfc3648e53535f3180b3a1823963ed0aa5e7acdbe7b716b5f126f882d9ef0",
+    "tasks.py": "840b8afa6e7fb49b2c12d752692531adf45938b8d7dffb0cacbdc2d57e214f8f",
+    "utils.py": "4eef229e1c24f9ae96ce1d0bdbc88b858424d0a941031da5d8c2f6774ff0f990"
+  },
+  "legacy_implementation_hashes": [
+    "431caea03a83"
+  ]
+}

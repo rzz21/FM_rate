@@ -1,0 +1,246 @@
+{
+  "date": "2026-11-10",
+  "root": "/home/zhizhen/FM_rate/model_source",
+  "validation": "SHA256, Hugging Face LFS expected hash, CPU weights_only=True (SWiT known NumPy scalar/dtype and argparse.Namespace allowlist); no forward/performance tests",
+  "weights": [
+    {
+      "file": "LWM/model_weights.pth",
+      "bytes": 2509918,
+      "sha256": "838d9f35e9e1bfd46e4c3212d00fa069f5ea02a93c0f807d25399e755b2eebbc",
+      "safe_load": "ok",
+      "source": "https://huggingface.co/wi-lab/lwm/resolve/3096624de46ebdd13c313559f787a84b888a905e/model_weights.pth",
+      "revision": "3096624de46ebdd13c313559f787a84b888a905e",
+      "expected_lfs_sha256": "838d9f35e9e1bfd46e4c3212d00fa069f5ea02a93c0f807d25399e755b2eebbc",
+      "expected_hash_matches": true
+    },
+    {
+      "file": "LWM1.1/models/model.pth",
+      "bytes": 9960738,
+      "sha256": "485611f1a0f819f9c673827b8e613887b39672e97072bd7a412866b49d8dd40f",
+      "safe_load": "ok",
+      "source": "https://huggingface.co/wi-lab/lwm-v1.1/resolve/1b68512dbe97de56841301206eacb780fcd76011/models/model.pth",
+      "revision": "1b68512dbe97de56841301206eacb780fcd76011",
+      "expected_lfs_sha256": "485611f1a0f819f9c673827b8e613887b39672e97072bd7a412866b49d8dd40f",
+      "expected_hash_matches": true
+    },
+    {
+      "file": "LWMa/best_model.pth",
+      "bytes": 2461217,
+      "sha256": "db81f0bab28214ea29eb95902c836af09a14451372b9278ebdb79b1cbce4ca84",
+      "safe_load": "ok",
+      "source": "/home/zhizhen/lwm_adpl/checkpoints/adpl_rms_n_sc128_true_grid/best_model.pth",
+      "source_sha256": "db81f0bab28214ea29eb95902c836af09a14451372b9278ebdb79b1cbce4ca84"
+    },
+    {
+      "file": "SWiT/model_hb_200_w_aug_28k_01.pth",
+      "bytes": 220020180,
+      "sha256": "333de0437ed39128a8c76cea96072971ed6a49219f1fc08f59eecb2029b55cef",
+      "safe_load": "ok",
+      "source": "https://drive.google.com/uc?export=download&id=13vlZHRqAL3QwN4HhmnmgfpjITXXBt2jb"
+    },
+    {
+      "file": "SWiT/model_hb_200_w_aug_28k_02.pth",
+      "bytes": 220019144,
+      "sha256": "a024e019e138840346a91ade6f8884572319f52a6ae52a998eab25c7802816f4",
+      "safe_load": "ok",
+      "source": "https://drive.google.com/uc?export=download&id=1KwM-Y_37pk8bti6rXxSjoB9f92bBNlyd"
+    },
+    {
+      "file": "SWiT/model_los_dis_01080.pth",
+      "bytes": 220020308,
+      "sha256": "12692657caab7436fcb1ff772d1c2266f2a50660638cbae5481bae133064df23",
+      "safe_load": "ok",
+      "source": "https://drive.google.com/uc?export=download&id=10Gpk_ulw1e7Gelh1CG2Frx5WczOnLkYv"
+    },
+    {
+      "file": "SWiT/model_los_dis_10800.pth",
+      "bytes": 220019208,
+      "sha256": "cca44cf68cc12e9ab2f90fbb9a97a8d20b74d8a397f9f0c32cbe38a8592aacd6",
+      "safe_load": "ok",
+      "source": "https://drive.google.com/uc?export=download&id=1gnt7FPq_k5ijbNghbf9fSKIBQR2BGGKB"
+    },
+    {
+      "file": "SWiT/model_los_ula_01000.pth",
+      "bytes": 220020308,
+      "sha256": "7e2e5266c39e5a3b6922f7981f9085daed400b2d980b20d29310d5d9ac326324",
+      "safe_load": "ok",
+      "source": "https://drive.google.com/uc?export=download&id=1Nd4yzH4PObbFSGUkNG9rrHjo5kc37NoQ"
+    },
+    {
+      "file": "SWiT/model_los_ula_02100.pth",
+      "bytes": 220020308,
+      "sha256": "07a6d9089796e3c92ab075fb7017948cecc2f2805992f7519ee94b3f675a7b1c",
+      "safe_load": "ok",
+      "source": "https://drive.google.com/uc?export=download&id=1sT_0651s_vE8MCI3s5vM7-4xb2d9Cr7p"
+    },
+    {
+      "file": "SWiT/model_los_ula_10800.pth",
+      "bytes": 220019272,
+      "sha256": "c535302df36dc8e762fd93211c37040afc4dd1e5f6829ee4e67eb6f9b15db075",
+      "safe_load": "ok",
+      "source": "https://drive.google.com/uc?export=download&id=1aqFpltgvVhNsTweBEO9Uc9rvlDZXhDDd"
+    },
+    {
+      "file": "SWiT/model_nlos_63k.pth",
+      "bytes": 186426736,
+      "sha256": "95c8f74bc9dfcf70d9514c7b9168750ba0ff87f7366b3da13d17ab040cc6ef07",
+      "safe_load": "ok",
+      "source": "https://drive.google.com/file/d/1GWxpevuL9susuOXHSgp51wRSPigeNA64/view?usp=drive_link"
+    },
+    {
+      "file": "SWiT/model_s_200_w_aug_28k_03.pth",
+      "bytes": 220019144,
+      "sha256": "99239c7125301077b98fa47a6ce21d21f9cc032926c747c959fdac1a308da93b",
+      "safe_load": "ok",
+      "source": "https://drive.google.com/uc?export=download&id=1t2ZJbJCDj0LdZlPK5OmJxtdg0RJ1Poe2"
+    },
+    {
+      "file": "SWiT/model_s_200_w_aug_R12k_01.pth",
+      "bytes": 220019144,
+      "sha256": "d7996e70f558ced224b1b523d8dd922a9580727d3a104af2dafa31a9f94aa413",
+      "safe_load": "ok",
+      "source": "https://drive.google.com/uc?export=download&id=1sYCJmdIUaMsKGFK0DLajpHy9X0ukvyET"
+    },
+    {
+      "file": "SWiT/model_s_200_wo_aug_R12k_02.pth",
+      "bytes": 220020180,
+      "sha256": "8d14c83a58c14fd65d29622a152fd204a14d00185b26ba9b2bd756e5f3ef0d71",
+      "safe_load": "ok",
+      "source": "https://drive.google.com/uc?export=download&id=1Icc70wZ1PMcTtQdZesf1ybU9zCxfgI8l"
+    },
+    {
+      "file": "WiFo/wifo_base.pkl",
+      "bytes": 86445555,
+      "sha256": "5681e6dfbe3ebd358b01510f476b18a25a6616dcb5b88a31595b288aeba22fce",
+      "safe_load": "ok",
+      "source": "https://huggingface.co/liuboxun/WiFo/resolve/8168bb2fc595558a436f40d63f6cbae06a0d19e5/wifo_base.pkl",
+      "revision": "8168bb2fc595558a436f40d63f6cbae06a0d19e5",
+      "expected_lfs_sha256": "5681e6dfbe3ebd358b01510f476b18a25a6616dcb5b88a31595b288aeba22fce",
+      "expected_hash_matches": true
+    },
+    {
+      "file": "WiFo/wifo_large.pkl",
+      "bytes": 344450707,
+      "sha256": "b95aa1edb6468d4a544bcaa2992861001d25e36cf5c30bba50c881ad009f6ba6",
+      "safe_load": "ok",
+      "source": "https://huggingface.co/liuboxun/WiFo/resolve/8168bb2fc595558a436f40d63f6cbae06a0d19e5/wifo_large.pkl",
+      "revision": "8168bb2fc595558a436f40d63f6cbae06a0d19e5",
+      "expected_lfs_sha256": "b95aa1edb6468d4a544bcaa2992861001d25e36cf5c30bba50c881ad009f6ba6",
+      "expected_hash_matches": true
+    },
+    {
+      "file": "WiFo/wifo_little.pkl",
+      "bytes": 5785139,
+      "sha256": "02633aceba7ae8931763772899a4529364f7734527b51558949c4433af60a3d5",
+      "safe_load": "ok",
+      "source": "https://huggingface.co/liuboxun/WiFo/resolve/8168bb2fc595558a436f40d63f6cbae06a0d19e5/wifo_little.pkl",
+      "revision": "8168bb2fc595558a436f40d63f6cbae06a0d19e5",
+      "expected_lfs_sha256": "02633aceba7ae8931763772899a4529364f7734527b51558949c4433af60a3d5",
+      "expected_hash_matches": true
+    },
+    {
+      "file": "WiFo/wifo_small.pkl",
+      "bytes": 22055411,
+      "sha256": "d3b9163dbb13b17a44e561416a8d7c6982112e9be481f177f5698006b18a1fbb",
+      "safe_load": "ok",
+      "source": "https://huggingface.co/liuboxun/WiFo/resolve/8168bb2fc595558a436f40d63f6cbae06a0d19e5/wifo_small.pkl",
+      "revision": "8168bb2fc595558a436f40d63f6cbae06a0d19e5",
+      "expected_lfs_sha256": "d3b9163dbb13b17a44e561416a8d7c6982112e9be481f177f5698006b18a1fbb",
+      "expected_hash_matches": true
+    },
+    {
+      "file": "WiFo/wifo_tiny.pkl",
+      "bytes": 1631475,
+      "sha256": "b4db5bbeede86185f7c67915ad243c715563ac576d5636a313fbe376ad5366b2",
+      "safe_load": "ok",
+      "source": "https://huggingface.co/liuboxun/WiFo/resolve/8168bb2fc595558a436f40d63f6cbae06a0d19e5/wifo_tiny.pkl",
+      "revision": "8168bb2fc595558a436f40d63f6cbae06a0d19e5",
+      "expected_lfs_sha256": "b4db5bbeede86185f7c67915ad243c715563ac576d5636a313fbe376ad5366b2",
+      "expected_hash_matches": true
+    },
+    {
+      "file": "CSI-MAE/csi-mae-base.pth",
+      "bytes": 446705111,
+      "sha256": "c1ac1b2cddd4cd41b7edc0970a34e34668d48dec26c73be4feec68ccde846694",
+      "source": "https://huggingface.co/GREAT-Wireless-AI/CSI-MAE/resolve/f29270fda90d9c7f158a0279a86dfdf77839157e/csi-mae-base.pth",
+      "revision": "f29270fda90d9c7f158a0279a86dfdf77839157e",
+      "safe_load": "ok",
+      "expected_hash_matches": true
+    },
+    {
+      "file": "CSI-CLIP/model.pth",
+      "bytes": 198095479,
+      "sha256": "03105d61289860ff626c8a774ffbafa72925a58d8b099f33129a1afc8dd656fa",
+      "source": "https://huggingface.co/GREAT-Wireless-AI/CSI-CLIP/resolve/5418fda8dff9df1a74813679e711a6c36ed52a6f/model.pth",
+      "revision": "5418fda8dff9df1a74813679e711a6c36ed52a6f",
+      "safe_load": "ok",
+      "expected_hash_matches": true
+    }
+  ],
+  "unavailable": [
+    {
+      "model": "SWiT",
+      "name": "model_nlos_10800",
+      "url": "https://owncloud.tuwien.ac.at/index.php/s/3dvqqD2WZkA5bSV/download",
+      "dataset": "KUL-URA-NLOS",
+      "status": "failed",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "model": "SWiT",
+      "name": "model_nlos_05400",
+      "url": "https://owncloud.tuwien.ac.at/index.php/s/bQZ1HrZmBisfaEa/download",
+      "dataset": "KUL-URA-NLOS",
+      "status": "failed",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "model": "SWiT",
+      "name": "model_nlos_9k_07500",
+      "url": "https://owncloud.tuwien.ac.at/index.php/s/bQZ1HrZmBisfaEa/download",
+      "dataset": "KUL-URA-NLOS (improved transferability for spot estimation)",
+      "status": "alias",
+      "alias_of": "model_nlos_05400"
+    },
+    {
+      "model": "SWiT",
+      "name": "model_los_dis_01800",
+      "url": "https://drive.google.com/uc?export=download&id=1YryIaq_p1CPU43wDyFqHRl2GIkKtQyK",
+      "dataset": "KUL-DIS-LOS",
+      "status": "failed",
+      "error": "Failed to retrieve file url:\n\n\tCannot retrieve the public link of the file. You may need to change\n\tthe permission to 'Anyone with the link', or have had many accesses.\n\tCheck FAQ in https://github.com/wkentaro/gdown?tab=readme-ov-file#faq.\n\nYou may still be able to access the file from the browser:\n\n\thttps://drive.google.com/uc?id=1YryIaq_p1CPU43wDyFqHRl2GIkKtQyK\n\nbut Gdown can't. Please check connections and permissions."
+    },
+    {
+      "model": "LWLM",
+      "status": "not_publicly_available_in_official_repository",
+      "evidence": "README asks to contact author for single-BS test model; repository tree has no checkpoint; releases.json is empty. No author contact sent."
+    }
+  ],
+  "source_revisions": {
+    "LWM": {
+      "repository": "https://huggingface.co/wi-lab/lwm",
+      "revision": "3096624de46ebdd13c313559f787a84b888a905e"
+    },
+    "LWM1.1": {
+      "repository": "https://huggingface.co/wi-lab/lwm-v1.1",
+      "revision": "1b68512dbe97de56841301206eacb780fcd76011"
+    },
+    "WiFo": {
+      "repository": "https://huggingface.co/liuboxun/WiFo",
+      "revision": "8168bb2fc595558a436f40d63f6cbae06a0d19e5"
+    },
+    "SWiT": {
+      "repository": "https://github.com/ars205/wireless_ssl",
+      "revision": "493252c57d6c03536445cb4e5854b89b9c7e8b1f"
+    },
+    "LWLM": {
+      "repository": "https://github.com/guangjinpan/LWLM",
+      "revision": "e7d7c72772cf13bda6100664103775893ebf6213"
+    },
+    "WiFo_source": {
+      "repository": "https://github.com/PKU-PCNI/WiFo",
+      "note": "Copied source_audit snapshot fetched from main on 2026-11-09; not commit-pinned. HF weights are pinned separately."
+    }
+  },
+  "total_weight_bytes": 2861924092
+}

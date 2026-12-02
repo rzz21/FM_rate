@@ -1,0 +1,29 @@
+{
+  "architecture": "csi-clip-resnet50",
+  "contents": "model parameters only; no optimizer or scaler state",
+  "embed_dim": 256,
+  "input_channels": 2,
+  "input_size": [
+    256,
+    256
+  ],
+  "name": "CSI-CLIP",
+  "normalization": "per-sample, per-channel min-max normalization",
+  "source_checkpoint": "best.pth",
+  "source_domain": "DeepMIMO",
+  "source_sha256": "5c1eb1b6cfe349d8bd336c2158c7387e54cf7c9c6f676745bd95bd6aeaa83e35",
+  "weight_files": {
+    "model.pth": {
+      "bytes": 198095479,
+      "format": "PyTorch checkpoint",
+      "recommended": false,
+      "sha256": "03105d61289860ff626c8a774ffbafa72925a58d8b099f33129a1afc8dd656fa"
+    },
+    "model.safetensors": {
+      "bytes": 197997044,
+      "format": "safetensors",
+      "recommended": true,
+      "sha256": "a7aeb2270e4c761396f25aa4ff4da4a8bf99ec88fc6f620500d446be73335505"
+    }
+  }
+}

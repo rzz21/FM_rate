@@ -1,0 +1,14 @@
+{
+  "fc_hz": 3500000000,
+  "scs_hz": 30000,
+  "n_ant_grid": [32,64],
+  "n_sc_grid": [32,64,128],
+  "split_ratios": [0.6,0.2,0.2],
+  "spatial_block_m": 20,
+  "split_gap_m": 5,
+  "deepmimo": {"scenarios": ["city_22_rome_3p5", "city_24_cairo_3p5"], "sample_num":20000},
+  "sionna": {"scenario":"munich", "sample_num":20000, "tx_position":[8.5,21,27], "rx_bounds":[-150,150,-150,150], "rx_height":1.5, "max_depth":3, "trace_batch_size":32, "samples_per_src":1000000},
+  "quadriga": {"scenarios":["UMi_LOS","UMi_NLOS","UMa_LOS","UMa_NLOS"], "samples_per_config":5000, "static":true},
+  "probe": {"head_type":"linear", "head_hidden_dim":128, "save_downstream_head":false},
+  "storage": {"feature_cache":"ram", "max_cache_gb":2}
+}
