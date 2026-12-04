@@ -3,6 +3,19 @@ from pathlib import Path
 import json, hashlib, random, csv, os, tempfile
 import numpy as np
 ROOT=Path(__file__).resolve().parent
+BASE_ROOT=Path(os.environ.get('FM_BASE_ROOT','/home/zhizhen')).expanduser()
+SCENARIO_ROOT=Path(os.environ.get('FM_SCENARIO_ROOT',str(BASE_ROOT/'scenarios'))).expanduser()
+MODEL_ROOT=Path(os.environ.get('FM_MODEL_ROOT',str(ROOT/'model_source'))).expanduser()
+SIONNA_PYTHON=os.environ.get('FM_SIONNA_PYTHON',str(ROOT/'.venv-sionna/bin/python'))
+
+def resource_path(value):
+    """Resolve archived resource paths after moving the project to another host."""
+    path=Path(os.path.expandvars(str(value))).expanduser()
+    old=Path('/home/zhizhen')
+    if 'FM_BASE_ROOT' in os.environ and path.is_absolute():
+        try:path=BASE_ROOT/path.relative_to(old)
+        except ValueError:pass
+    return path
 
 def seed_all(seed):
     import torch

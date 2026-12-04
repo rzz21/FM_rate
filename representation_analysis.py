@@ -1,3 +1,5 @@
+from utils import MODEL_ROOT
+from utils import SCENARIO_ROOT,SIONNA_PYTHON
 """Cosine/MCC (Demystifying convention), TwoNN and participation ratio.
 Independent analysis entry point; no probe training and no D x D covariance.
 """
@@ -168,7 +170,7 @@ def main(argv=None,dataset=None):
 def scan_jobs():
     """Every supported N/K view; all downloaded checkpoints, no mean/channel_all."""
     from utils import ROOT
-    swit=sorted((ROOT/'model_source/SWiT').glob('*.pth'))
+    swit=sorted((MODEL_ROOT/'SWiT').glob('*.pth'))
     if len(swit)!=11:raise ValueError(f'Expected 11 SWiT checkpoints, found {len(swit)}')
     jobs=[]
     for n in (32,64):
@@ -196,7 +198,7 @@ def scan_main(argv=None):
     p=argparse.ArgumentParser(description=scan_main.__doc__)
     p.add_argument('--scan-memory',action='store_true')
     p.add_argument('--datasets',default='rome,cairo,munich')
-    p.add_argument('--scenario-root',default='/home/zhizhen/scenarios')
+    p.add_argument('--scenario-root',default=str(SCENARIO_ROOT))
     p.add_argument('--sample-num',type=int,default=30000,help='Mother paths in RAM only')
     p.add_argument('--analysis-samples',type=int,default=2000)
     p.add_argument('--noise-snr-db',default='none',help='none disables observation noise')
@@ -204,7 +206,7 @@ def scan_main(argv=None):
     p.add_argument('--batch-size',type=int,default=4);p.add_argument('--threads',type=int,default=2)
     p.add_argument('--max-cache-gb',type=float,default=32)
     p.add_argument('--device',default='cuda:0')
-    p.add_argument('--sionna-python',default=str(ROOT/'.venv-sionna/bin/python'))
+    p.add_argument('--sionna-python',default=SIONNA_PYTHON)
     p.add_argument('--sionna-rays',type=int,default=1000000)
     p.add_argument('--output-dir',default=str(ROOT/'outputs/representation_scan_clean'))
     p.add_argument('--plan-only',action='store_true')

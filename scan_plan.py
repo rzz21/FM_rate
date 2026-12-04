@@ -1,3 +1,4 @@
+from utils import MODEL_ROOT
 """Downstream selection, separate from the historical representation scan."""
 from pathlib import Path
 from utils import ROOT
@@ -10,7 +11,7 @@ def downstream_jobs(models, wifo_sizes, grids, swit_checkpoints):
     if set(sizes)-{'tiny','little','small','base','large'}:raise ValueError('Unknown WiFo sizes')
     selected={tuple(map(int,x.lower().split('x'))) for x in grids.split(',')}
     if selected-{(n,k) for n in (32,64) for k in (32,64,128)}:raise ValueError('Unsupported grid')
-    checkpoints=[str((ROOT/'model_source/SWiT'/x).resolve()) if not Path(x).is_absolute() else x for x in swit_checkpoints.split(',')]
+    checkpoints=[str((MODEL_ROOT/'SWiT'/x).resolve()) if not Path(x).is_absolute() else x for x in swit_checkpoints.split(',')]
     jobs=[]
     for n,k in sorted(selected):
         for model in ('raw','lwm','lwm11','lwma','wifo','swit','csi_mae','csi_clip'):

@@ -14,6 +14,28 @@ Python依赖见[requirements.txt](requirements.txt)。PyTorch模型推理和Sion
 
 Shell入口默认使用项目`.venv/bin/python`，可通过`FM_PYTHON`指定解释器；`--sionna-python`指定Sionna解释器。`run_downstream.sh --gpu 1`在启动Python前选择可见GPU（默认继承CUDA_VISIBLE_DEVICES，否则GPU0），进程内使用`cuda:0`；Python入口通过`--device`选择设备。代码中场景根路径的默认值对应开发环境，迁移后应显式指定。
 
+### 跨服务器资源路径
+
+项目代码、默认输出和配置文件相对项目目录定位；外部资源通过环境变量设置，命令行参数优先。无需逐一修改Python文件。
+
+| 环境变量 | 默认值 | 用途 |
+|---|---|---|
+| `FM_BASE_ROOT` | `/home/zhizhen` | 外部资源基础目录；另一台服务器设为`/data5/renzhizhen` |
+| `FM_SCENARIO_ROOT` | `$FM_BASE_ROOT/scenarios` | 场景资源；可由`--scenario-root`覆盖 |
+| `FM_MODEL_ROOT` | 项目下`model_source` | 预训练权重目录；单次`--checkpoint`可指定具体文件 |
+| `FM_PYTHON` | 项目下`.venv/bin/python` | 两个shell入口使用的主环境解释器 |
+| `FM_SIONNA_PYTHON` | 项目下`.venv-sionna/bin/python` | Sionna工作进程解释器；可由`--sionna-python`覆盖 |
+
+```bash
+export FM_BASE_ROOT=/data5/renzhizhen
+# 如果新服务器未在项目下建立对应环境，则指定已安装环境的实际解释器：
+# export FM_PYTHON=/path/to/main_env/bin/python
+# export FM_SIONNA_PYTHON=/path/to/sionna_env/bin/python
+./run_downstream.sh --datasets rome --plan-only
+```
+
+离线manifest中以`/home/zhizhen`开头的分片路径，在显式设置`FM_BASE_ROOT`后读取时映射到新基础目录；保持其相对目录结构即可，不改写旧manifest和划分。设置环境变量不会安装环境或传输权重、场景，也不保证旧运行目录跨服务器自动匹配。来源快照和历史审计记录中的原始绝对路径保留为出处信息，不是运行入口。
+
 ## 快速使用
 
 从项目根目录运行。扫描模式在内存准备数据，不要求提前生成全部天线/子载波配置。
@@ -71,6 +93,7 @@ DeepMIMO/Sionna按20m×20m空间块以约60%/20%/20%分配训练、验证、测�
 
 - LWM仅支持32×32；LWM/LWM1.1适配器包含原DeepMIMO尺度变换。
 - LWMa将信道转换到角度–时延域，native保留前32个delay bins，aligned默认保留全部，并作RMS归一化。
+  后续LWMa评测统一采用native，不再新增aligned实验；已有aligned结果保留。当前扫描代码仍包含两种模式，此处记录后续采用的评测约定，待运行中的实验结束后再调整扫描计划。单次入口可通过`--preprocess native`明确选择。
 - WiFo的输入统计量由完整训练池估计；静态评测重复同一观测快照，关闭网络原forward的额外加噪。这不代表原生动态预测能力评测。
 - SWiT要求64天线；native中央裁剪至32子载波，aligned保留输入子载波并插值位置编码。下游默认计划只在32SC使用native，在64/128SC使用aligned。
 - CSI-MAE Base：16×16 patch，六种物理网格均不裁剪或放大；原16×16位置网格用bicubic插值到目标patch网格（align_corners=False）。采用无mask、无token打乱的确定性下游编码器，输入使用权重公开的预训练均值/方差。
@@ -97,6 +120,16 @@ DeepMIMO/Sionna按20m×20m空间块以约60%/20%/20%分配训练、验证、测�
 | `beam` | 从无噪声信道计算最优波束；交叉熵训练，报告top1/top3、归一化增益和增益损失；`--n-beams`默认64 |
 | `los` | 路径LoS标签；交叉熵训练，报告accuracy、balanced accuracy、AUROC和类别数量；输出维度2 |
 | `delay` | 路径功率加权RMS时延扩展；标准化标签上的MSE训练，报告ns单位MAE/RMSE、R²及负预测比例；输出维度1 |
+| `dominant_direction` | 最强功率路径沿世界y轴ULA的出发方向余弦；输出1，报告`mae_u/rmse_u`、R²和越界预测比例 |
+| `angular_spread` | 路径功率加权的y轴方向余弦标准差；输出1，报告`mae_u/rmse_u`、R²和负预测比例 |
+| `dominant_delay` | 最强功率路径的时延（不是最早到达时延）；输出1，报告`mae_ns/rmse_ns`、R²和负预测比例 |
+
+新增任务通过`--tasks dominant_direction,angular_spread,dominant_delay`选择，也可与原有任务组合；默认仍为`beam,los,delay`，避免自动扩大扫描。三个回归探针沿用训练子集标签均值/标准差和MSE，验证选epoch，输出还原为物理单位，不裁剪预测。
+
+设路径功率为 $P_l=|\alpha_l|^2$、归一化功率 $p_l=P_l/\sum_jP_j$，沿阵列轴的方向余弦 $u_l=\mathbf d_l^T(0,1,0)$，最强路径索引 $l^*=\arg\max_lP_l$。三个标签分别为 $u_{l^*}$、$\sqrt{\sum_lp_l(u_l-\sum_jp_ju_j)^2}$ 和 $10^9\tau_{l^*}$（ns）。方向标签是AoD在ULA轴上的投影；角扩展单位是方向余弦而非度。零功率填充不参与计算；功率精确并列时依次选较小方向余弦、较早时延，避免依赖路径存储顺序。路径功率近似并列时主导标签仍可能跳变。
+
+标签从源路径计算，所有N/K视图共享，不能以有限带宽CSI的FFT峰值代替。内存路径和已有离线路径分片均支持，不需重新生成信道；CSI-only数据需在索引中提供同名标签（`dominant_delay`单位ns）。当前QuaDRiGa导出只有CSI和旧标签，无法直接运行新任务，应补导路径标签；旧三个任务不受影响。绝对主导时延依赖源数据时间参考，跨数据源使用前需确认未各自减去首径时延。
+
 
 ### LoS分类指标
 
@@ -294,3 +327,10 @@ python generate_data.py --source quadriga --scenario UMi \
 | `utils.py` | 配置解析、随机种子、文件哈希及结果文件读写等公共工具 |
 
 运行测试：`python -m unittest discover -s tests`。测试用于验证实现行为，不替代完整实验结果或所有外部环境的兼容性验证。实验结论应放在对应输出目录的报告中，而非本使用说明。
+
+## TODO：受控读出与机制分析
+
+- [ ] 固定干净数据训练的探针，测试全局相位、幅度和SNR扰动；保持特征统计/PCA固定、使用干净物理标签及同一测试样本。先减少模型、层、输入配置及预算组合，不缩减固定测试集；选中条件重训并保存探针后复用，默认扫描仍不保存头。
+- [ ] 参数化多径配对实验：分别改变方向、方向扩展、主导时延、时延扩展和功率分配，分离目标变化与干扰变化。
+- [ ] channel tokens→CLS：补充排除CLS的token读出、标准化与固定维度对照；先逐层遮挡CLS读取channel tokens的注意力通路，再对候选层做物理因素受控的激活替换。干预期间固定最终探针。
+- [ ] 引入LogME作为任务相关基线，研究物理因素响应相对于干扰响应的可分辨性指标；在留出场景/模型家族上验证，区分物理可读性和优化难度。

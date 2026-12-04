@@ -5,7 +5,7 @@ import numpy as np
 import h5py
 from scipy.spatial import cKDTree
 from sources.channel import cfr,noise
-from utils import digest,write_json,sha256
+from utils import digest,write_json,sha256,resource_path
 
 def make_split(position,group,ratios,seed,block_m=20,gap_m=5,spatial=True):
     if len(ratios)!=3 or not np.isclose(sum(ratios),1):raise ValueError('split ratios must sum to one')
@@ -47,7 +47,7 @@ class ChannelDataset:
             pick=np.flatnonzero(shard_ids==j);local=ids[pick]-(self.ends[j-1] if j else 0)
             # h5py requires sorted indices; restore requested order, allow duplicates.
             unique,inv=np.unique(local,return_inverse=True)
-            with h5py.File(self.shards[j]['path'],'r') as f:
+            with h5py.File(resource_path(self.shards[j]['path']),'r') as f:
                 if self.meta['kind']=='paths':
                     g=f['gain_real'][unique]+1j*f['gain_imag'][unique];t=f['delay'][unique];u=f['direction'][unique]
                     h=cfr(g,t,u,self.n_ant,self.n_sc,self.scs)

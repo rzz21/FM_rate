@@ -1,3 +1,4 @@
+from tasks import REGRESSION_TASKS
 """Independent frozen-feature probes; best validation head stays in RAM by default."""
 from pathlib import Path
 import numpy as np
@@ -66,7 +67,7 @@ def run_probe(provider,split,targets,task,args,out,identity):
     if n<0:raise ValueError('train-samples must be nonnegative (0 uses all training samples)')
     if n>len(train):raise ValueError(f'train-samples={n} exceeds pool {len(train)}')
     train=np.random.default_rng(getattr(args,'data_seed',None) if getattr(args,'data_seed',None) is not None else args.seed).permutation(train)[:n] if n else train
-    y=targets[task];classes=(args.n_beams if task=='beam' else 2) if task!='delay' else 1
+    y=targets[task];classes=(args.n_beams if task=='beam' else 2) if task not in REGRESSION_TASKS else 1
     if task=='los' and len(np.unique(y[train]))<2:raise ValueError('LoS training subset has only one class')
     head=Probe(provider.dim,classes,args.head_type,args.head_hidden_dim,args.head_dropout).to(args.device)
     basis=None
@@ -85,20 +86,20 @@ def run_probe(provider,split,targets,task,args,out,identity):
             if args.probe_feature_transform in ('pca_remove','random_remove'):
                 basis=removal_basis(provider,train,mean,args.pca_components,args.probe_feature_transform,args.data_seed,args.head_batch_size)
             provider.probe_transform_cache=(key,(mean,std,basis))
-        ym=float(y[train].mean()) if task=='delay' else 0.;ys=max(float(y[train].std()),1e-6) if task=='delay' else 1.
+        ym=float(y[train].mean()) if task in REGRESSION_TASKS else 0.;ys=max(float(y[train].std()),1e-6) if task in REGRESSION_TASKS else 1.
     mean_t=torch.from_numpy(mean).to(args.device);std_t=torch.from_numpy(std).to(args.device)
     basis_t=torch.from_numpy(basis).to(args.device) if basis is not None else None
     def transform(t):
         t=(t-mean_t)/std_t
         return t-(t@basis_t)@basis_t.T if basis_t is not None else t
-    loss_fn=nn.MSELoss() if task=='delay' else nn.CrossEntropyLoss()
+    loss_fn=nn.MSELoss() if task in REGRESSION_TASKS else nn.CrossEntropyLoss()
     def predict(ids):
         head.eval();outputs=[]
         with torch.no_grad():
             for x in provider.batches(ids,args.head_batch_size):
                 t=torch.from_numpy(x).to(args.device);outputs.append(head(transform(t)).cpu().numpy())
         pred=np.concatenate(outputs)
-        return pred*ys+ym if task=='delay' else pred
+        return pred*ys+ym if task in REGRESSION_TASKS else pred
     history=[]
     if not loading:
         optimizer=torch.optim.AdamW(head.parameters(),lr=args.lr,weight_decay=args.weight_decay)
@@ -108,13 +109,13 @@ def run_probe(provider,split,targets,task,args,out,identity):
             for start in range(0,len(order),args.head_batch_size):
                 ids=order[start:start+args.head_batch_size];x=provider.get(ids)
                 xt=transform(torch.from_numpy(x).to(args.device))
-                target=torch.as_tensor((y[ids]-ym)/ys if task=='delay' else y[ids],device=args.device,dtype=torch.float32 if task=='delay' else torch.long)
-                if task=='delay':target=target[:,None]
+                target=torch.as_tensor((y[ids]-ym)/ys if task in REGRESSION_TASKS else y[ids],device=args.device,dtype=torch.float32 if task in REGRESSION_TASKS else torch.long)
+                if task in REGRESSION_TASKS:target=target[:,None]
                 optimizer.zero_grad(set_to_none=True);loss=loss_fn(head(xt),target)
                 if not torch.isfinite(loss):raise FloatingPointError('Non-finite probe loss')
                 loss.backward();optimizer.step();losses.append(float(loss.detach())*len(ids))
             val=predict(split['val']);yt=y[split['val']]
-            if task=='delay':vl=float(np.mean(((val.reshape(-1)-yt)/ys)**2))
+            if task in REGRESSION_TASKS:vl=float(np.mean(((val.reshape(-1)-yt)/ys)**2))
             else:
                 logits=torch.from_numpy(val);vl=float(nn.functional.cross_entropy(logits,torch.as_tensor(yt,dtype=torch.long)))
             history.append(dict(epoch=epoch,train_loss=sum(losses)/len(train),val_loss=vl))

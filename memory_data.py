@@ -1,3 +1,4 @@
+from utils import SCENARIO_ROOT,SIONNA_PYTHON
 """Ephemeral path datasets: raw scenes -> RAM -> online CFR; no generated data files."""
 import copy,hashlib,io,json,struct,subprocess,sys
 from pathlib import Path
@@ -70,7 +71,7 @@ def _read_exact(stream,n):
         chunks.append(chunk);n-=len(chunk)
     return b''.join(chunks)
 
-def build_memory_dataset(source,scenario,sample_num=20000,seed=42,scenario_root='/home/zhizhen/scenarios',record_root=None,sionna_python=None,samples_per_src=1000000):
+def build_memory_dataset(source,scenario,sample_num=20000,seed=42,scenario_root=SCENARIO_ROOT,record_root=None,sionna_python=None,samples_per_src=1000000):
     config=dict(source=source,scenario=scenario,sample_num=sample_num,seed=seed,fc_hz=3.5e9,scs_hz=30000.,spatial_block_m=20,split_gap_m=5)
     root=Path(scenario_root);record_root=Path(record_root or ROOT/'data/memory_records')
     if source=='deepmimo':
@@ -89,7 +90,7 @@ def build_memory_dataset(source,scenario,sample_num=20000,seed=42,scenario_root=
         config.update(path_solver_deterministic=True,path_order='delay_direction_gain_v1',samples_per_src=samples_per_src,max_depth=3,trace_batch_size=32,candidate_factor=8,tx_position=[8.5,21,27],rx_bounds=[-150,150,-150,150],rx_height=1.5)
         xml=root/'sionna'/scenario/f'{scenario}.xml'
         config['scene_sha256']=digest({str(p.relative_to(xml.parent)):sha256(p) for p in sorted(xml.parent.rglob('*')) if p.is_file()})
-        command=[str(sionna_python or ROOT/'.venv-sionna/bin/python'),str(Path(__file__).resolve()),'--sionna-worker',json.dumps(dict(config,scene_xml=str(xml)))]
+        command=[str(sionna_python or SIONNA_PYTHON),str(Path(__file__).resolve()),'--sionna-worker',json.dumps(dict(config,scene_xml=str(xml)))]
         record_root.mkdir(parents=True,exist_ok=True)
         # IPC is a pipe, never a temporary data file or disk-backed memmap.
         with (record_root/'sionna_trace.log').open('a') as log:

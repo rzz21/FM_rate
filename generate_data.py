@@ -1,3 +1,4 @@
+from utils import SCENARIO_ROOT,SIONNA_PYTHON
 """Prepare path shards / import QuaDRiGa, then persist an immutable split."""
 import argparse,json,zipfile,os
 from pathlib import Path
@@ -23,7 +24,7 @@ def parser():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--config',default=str(ROOT/'configs/default.json'))
     p.add_argument('--source',choices=['deepmimo','sionna','quadriga','synthetic'],required=True)
-    p.add_argument('--scenario',required=True);p.add_argument('--scenario-root',default='/home/zhizhen/scenarios')
+    p.add_argument('--scenario',required=True);p.add_argument('--scenario-root',default=str(SCENARIO_ROOT))
     p.add_argument('--sample-num',type=int,default=20000);p.add_argument('--seed',type=int,default=42)
     p.add_argument('--shard-size',type=int,default=512);p.add_argument('--resume',action='store_true')
     p.add_argument('--split-ratios',default='0.6,0.2,0.2');p.add_argument('--spatial-block-m',type=float,default=20);p.add_argument('--split-gap-m',type=float,default=5)

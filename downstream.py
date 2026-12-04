@@ -1,3 +1,4 @@
+from utils import SCENARIO_ROOT,SIONNA_PYTHON
 """Frozen wireless FM probes: train/test, saved-head evaluation, feature export."""
 import argparse,json,logging,time,resource
 from pathlib import Path
@@ -5,7 +6,7 @@ import numpy as np
 import torch
 from models import UnsupportedConfiguration
 from probes import run_probe,UnsupportedIntervention
-from tasks import labels
+from tasks import labels,TASKS
 from features import FeatureProvider,add_feature_arguments,stage_specs,prepare_dataset,prepare_model,feature_identity
 from utils import parse_configured,ROOT,digest,sha256,write_json,write_csv,seed_all
 
@@ -46,7 +47,7 @@ def aggregate(root,plots=True):
         import matplotlib.pyplot as plt
         from collections import defaultdict
         (root/'figures').mkdir(exist_ok=True)
-        for task,metric in [('beam','normalized_gain'),('los','balanced_accuracy'),('delay','mae_ns')]:
+        for task,metric in [('beam','normalized_gain'),('los','balanced_accuracy'),('delay','mae_ns'),('dominant_direction','mae_u'),('angular_spread','mae_u'),('dominant_delay','mae_ns')]:
             groups=defaultdict(lambda:defaultdict(list))
             for row in probe:
                 if row['task']!=task or row['split']!='test' or not row['stage'].startswith('layer_'):continue
@@ -103,7 +104,7 @@ def main(argv=None,dataset=None,fixed_split=None,defer_aggregate=False):
         if not specs:raise ValueError('No available stage/readout combinations')
         if a.load_downstream_head and (len(specs)!=1 or len(a.tasks.split(','))!=1 or len(budgets)!=1 or a.scan_round!='single'):raise ValueError('Loading a head requires exactly one stage/readout/task')
         if a.mode in ('train','eval'):
-            targets=labels(ds,np.arange(ds.size),a.n_beams,a.beam_target,a.metric_snr_db)
+            targets=labels(ds,np.arange(ds.size),a.n_beams,a.beam_target,a.metric_snr_db,tasks=a.tasks)
         feature_info=[]
         feature_key=digest(feature_identity(cfg))
         from layer_cache import providers,budget_groups
@@ -134,7 +135,7 @@ def main(argv=None,dataset=None,fixed_split=None,defer_aggregate=False):
                             probe_args=copy.copy(a);probe_args.train_samples=budget;probe_args.probe_feature_transform=transform;probe_args.pca_components=k
                             transform_name=transform+(f'_k{k}' if transform.endswith('_remove') else '')
                             for task in a.tasks.split(','):
-                                if task not in ('beam','los','delay'):raise ValueError(task)
+                                if task not in TASKS:raise ValueError(task)
                                 probe_out=out/'probes'/f'{stage}_{readout}'/task/f'n{budget or len(split["train"])}'/a.head_type/round_name/transform_name
                                 identity=dict(feature_identity(cfg),evaluation_subset_hash=cfg.get('evaluation_subset_hash'),stage=stage,readout=readout,task=task,
                                     data_seed=a.data_seed,init_seed=a.init_seed,train_samples=budget,transform=transform,pca_components=k,
@@ -210,7 +211,7 @@ def scan_main(argv=None):
     p.add_argument('--scan-round',choices=['all_layers','last_post','both'],default='both')
     p.add_argument('--last-transforms',default='centered,standardized,pca_remove,random_remove');p.add_argument('--pca-ranks',default='1,4,16')
     p.add_argument('--noise-snr-db',default='none');p.add_argument('--sample-num',type=int,default=30000);p.add_argument('--eval-samples',type=int,default=2000)
-    p.add_argument('--scenario-root',default='/home/zhizhen/scenarios');p.add_argument('--sionna-python',default=str(ROOT/'.venv-sionna/bin/python'));p.add_argument('--sionna-rays',type=int,default=1000000)
+    p.add_argument('--scenario-root',default=str(SCENARIO_ROOT));p.add_argument('--sionna-python',default=SIONNA_PYTHON);p.add_argument('--sionna-rays',type=int,default=1000000)
     p.add_argument('--device',default='cuda:0');p.add_argument('--batch-size',type=int,default=4);p.add_argument('--head-batch-size',type=int,default=256);p.add_argument('--threads',type=int,default=2)
     p.add_argument('--max-cache-gb',type=float,default=32);p.add_argument('--epochs',type=int,default=100);p.add_argument('--patience',type=int,default=10)
     p.add_argument('--lr',type=float,default=.001);p.add_argument('--weight-decay',type=float,default=.0001)
@@ -222,7 +223,7 @@ def scan_main(argv=None):
     names={'rome':('deepmimo','city_22_rome_3p5'),'cairo':('deepmimo','city_24_cairo_3p5'),'munich':('sionna','munich')}
     selected=a.datasets.split(',');models=a.models.split(',')
     if len(set(selected))!=len(selected) or any(n not in names for n in selected):raise ValueError('Select rome,cairo,munich without duplicates')
-    if any(t not in ('beam','los','delay') for t in a.tasks.split(',')):raise ValueError('Unknown task')
+    if any(t not in TASKS for t in a.tasks.split(',')):raise ValueError('Unknown task')
     jobs=[j for j in downstream_jobs(a.models,a.wifo_sizes,a.grids,a.swit_checkpoints) if not (a.scan_round=='last_post' and j['model']=='raw')]
     excluded=set(filter(None,a.exclude_jobs.split(',')))
     valid_exclusions={f'{j["model"]}:{j["model_size"]}:{j["n_ant"]}x{j["n_sc"]}' for j in jobs}
