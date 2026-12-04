@@ -29,7 +29,7 @@ class MemoryScanTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'only'):
                 main(base+['--analysis-samples','2000'],dataset=d)
     def test_scan_grid(self):
-        jobs=scan_jobs();self.assertEqual(len(jobs),108)
+        jobs=scan_jobs();self.assertEqual(len(jobs),104)
         self.assertEqual(len([j for j in jobs if j['model']=='wifo']),30)
         self.assertEqual(len(set(j['checkpoint'] for j in jobs if j['model']=='swit')),11)
         for j in jobs:

@@ -25,7 +25,7 @@ def path_targets(gain,delay,direction):
 def physical_labels(dataset,indices):
     if all(k in dataset.index for k in PHYSICAL_KEYS):
         return {k:dataset.index[k][indices] for k in PHYSICAL_KEYS}
-    if hasattr(dataset,'paths'):
+    if hasattr(dataset,'paths') and 'gain' in dataset.paths:
         p=dataset.paths
         return path_targets(p['gain'][indices],p['delay'][indices],p['direction'][indices])
     if dataset.meta['kind']!='paths':

@@ -97,7 +97,7 @@ class CacheTests(unittest.TestCase):
 
     def test_plan(self):
         jobs=downstream_jobs('raw,lwm,lwm11,lwma,wifo,swit,csi_mae,csi_clip','tiny,little,small,base','32x32,32x64,32x128,64x32,64x64,64x128','model_los_ula_10800.pth')
-        self.assertEqual(len(jobs),62)
+        self.assertEqual(len(jobs),58)
         self.assertFalse(any(j['model']=='wifo' and j['model_size']=='large' for j in jobs))
         self.assertEqual([(j['n_sc'],j['preprocess']) for j in jobs if j['model']=='swit'],[(32,'native'),(64,'aligned'),(128,'aligned')])
 

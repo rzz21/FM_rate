@@ -179,7 +179,7 @@ def scan_jobs():
             for model in ('lwm','lwm11','lwma','wifo','swit'):
                 if model=='lwm' and (n,k)!=(32,32):continue
                 if model=='swit' and n!=64:continue
-                views=['native','aligned'] if model in ('lwma','swit') and k!=32 else ['native']
+                views=['native','aligned'] if model=='swit' and k!=32 else ['native']
                 checkpoints=swit if model=='swit' else [None]
                 sizes=['tiny','little','small','base','large'] if model=='wifo' else ['tiny']
                 for checkpoint in checkpoints:
@@ -194,6 +194,7 @@ def scan_main(argv=None):
     import gc,json,sys,time
     import torch
     from memory_data import build_memory_dataset
+    from dataset_catalog import DATASETS,select_datasets
     from utils import ROOT,write_json,write_csv
     p=argparse.ArgumentParser(description=scan_main.__doc__)
     p.add_argument('--scan-memory',action='store_true')
@@ -212,9 +213,8 @@ def scan_main(argv=None):
     p.add_argument('--plan-only',action='store_true')
     a=p.parse_args(argv)
     if a.device!='cuda:0':raise ValueError('This scan is configured for GPU0 only')
-    names={'rome':('deepmimo','city_22_rome_3p5'),'cairo':('deepmimo','city_24_cairo_3p5'),'munich':('sionna','munich')}
-    selected=a.datasets.split(',')
-    if len(set(selected))!=len(selected) or any(x not in names for x in selected):raise ValueError('Use rome,cairo,munich once each; QuaDRiGa is excluded')
+    names=DATASETS
+    selected=select_datasets(a.datasets)
     jobs=scan_jobs()
     if a.plan_only:
         print(json.dumps(dict(datasets=selected,jobs_per_dataset=len(jobs),total_jobs=len(jobs)*len(selected),analysis_split='test',samples_per_job=a.analysis_samples,device=a.device,noise_snr_db=a.noise_snr_db,output_dir=a.output_dir,stages='raw/preprocessed/embedding/block_input/all layers',jobs=jobs),indent=2));return

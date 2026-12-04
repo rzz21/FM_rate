@@ -79,7 +79,15 @@ python representation_analysis.py --dataset-manifest /path/to/manifest.json \
 | Sionna | 独立进程追踪路径，通过内存管道传入评测进程 |
 | QuaDRiGa | MATLAB生成静态信道与标签，Python导入HDF5分片 |
 
-内存扫描支持Rome、Cairo、Munich；QuaDRiGa通过离线manifest入口使用。每场景只准备一次路径和母信道，不同模型和输入配置共享，完成后释放。`--sample-num`控制母样本数。`generate_data.py`提供显式离线生成/导入功能。
+扫描支持`rome,cairo,munich,indoor,quadrigaumi,quadrigauma`；UMi/UMa也可简写`umi,uma`。默认仍为原三个城市。每个扫描进程内，每场景只准备一次路径或母信道，供该进程的所有模型配置共享，用完释放；两进程各自准备，不共享RAM对象。`--sample-num`控制DeepMIMO/Sionna母样本数；QuaDRiGa直接使用已存文件的全部drop，不重新采样或要求凑满30k。`generate_data.py`仍支持显式离线生成/导入。
+
+| 新场景选项 | 资源位置（相对`FM_SCENARIO_ROOT`） | 准备与划分 |
+|---|---|---|
+| `indoor` | `sionna/office_corridor/` | 资源缺失时自动生成独立办公室XML/网格；3.5 GHz、静止UE、64×128母信道；按可通行区域面积采样，最多5次路径交互。5m空间块按60/20/20分配，跨分区0.25m缓冲；有效路径在内存保留 |
+| `quadrigaumi` | `quadriga/UMi/` | 整个目录混合LoS/NLoS；读取64×128母信道一次到RAM，按独立drop分组60/20/20；也支持`UMi/N64_K128/`形式 |
+| `quadrigauma` | `quadriga/UMa/` | 与UMi相同，独立构成一个评测场景 |
+
+室内按空间块划分，不是整房间留出；候选位置满足预算不等于有效射线样本必然满足，生成结束后会检查实际训练/验证/测试池。已有QuaDRiGa每环境15000条对应9000/3000/3000分组；再固定各2000条验证/测试。仅保存记录与划分，不复制CSI到项目data目录。已有QuaDRiGa仍只支持原三个任务。
 
 Sionna使用`PathSolver(deterministic=True)`，仅固定seed不足以保证默认求解器重复生成相同结果。导出前按每个接收点的时延、方向和增益对路径作确定性排序，并移除无效零填充；不对数值量化或放宽指纹校验。确定性模式与排序版本计入数据标识，旧非确定性Munich记录保留为独立数据版本，不能与新版本作逐样本合并。路径及CSI仍只保存在内存。
 
@@ -87,13 +95,13 @@ Sionna使用`PathSolver(deterministic=True)`，仅固定seed不足以保证默�
 
 `--noise-snr-db none`默认关闭观测噪声；数值参数开启复高斯噪声，功率按每条母信道平均功率与指定SNR确定。样本ID和数据种子固定噪声，不同配置的重叠位置共享同一噪声。它是信道观测误差的简化模型，不是完整导频估计流程。
 
-DeepMIMO/Sionna按20m×20m空间块以约60%/20%/20%分配训练、验证、测试，并移除距其他分区样本不足5m的点。实际数量取决于场景分布与缓冲过滤，不保证严格比例。QuaDRiGa按独立drop分组。验证用于选取最佳epoch，测试不参与拟合或选模。
+DeepMIMO及室外Sionna按20m×20m空间块以约60%/20%/20%分配训练、验证、测试，并移除距其他分区样本不足5m的点。实际数量取决于场景分布与缓冲过滤，不保证严格比例。QuaDRiGa按独立drop分组。验证用于选取最佳epoch，测试不参与拟合或选模。
 
 模型输入适配要点：
 
 - LWM仅支持32×32；LWM/LWM1.1适配器包含原DeepMIMO尺度变换。
 - LWMa将信道转换到角度–时延域，native保留前32个delay bins，aligned默认保留全部，并作RMS归一化。
-  后续LWMa评测统一采用native，不再新增aligned实验；已有aligned结果保留。当前扫描代码仍包含两种模式，此处记录后续采用的评测约定，待运行中的实验结束后再调整扫描计划。单次入口可通过`--preprocess native`明确选择。
+  LWMa默认扫描统一采用native：所有输入配置在角度–时延域保留前32个delay bins；已有aligned结果保留。下游`--lwma-preprocess native|aligned|both`可显式选择，默认native；单次入口用`--preprocess native`。
 - WiFo的输入统计量由完整训练池估计；静态评测重复同一观测快照，关闭网络原forward的额外加噪。这不代表原生动态预测能力评测。
 - SWiT要求64天线；native中央裁剪至32子载波，aligned保留输入子载波并插值位置编码。下游默认计划只在32SC使用native，在64/128SC使用aligned。
 - CSI-MAE Base：16×16 patch，六种物理网格均不裁剪或放大；原16×16位置网格用bicubic插值到目标patch网格（align_corners=False）。采用无mask、无token打乱的确定性下游编码器，输入使用权重公开的预训练均值/方差。
@@ -194,6 +202,26 @@ MAE/RMSE以ns计，越小越好；test的 $R^2<0$ 表示平方误差超过用tes
 | `all_layers` | 各输入阶段及所有层的原始特征探针 |
 | `last_post` | 最后层的后处理探针；`--last-transforms`指定方式，`--pca-ranks`指定干预维数列表 |
 | `both` | 合并上述范围，共享当前阶段特征，不重复原始特征组合 |
+
+`--task-profile uniform`（默认）在所有选定场景使用`--tasks`；`extension`按场景选择任务：Rome/Cairo/Munich仅新增三项，indoor六项，QuaDRiGa UMi/UMa原三项，此时`--tasks`不覆盖该映射。
+
+`--job-shard INDEX/COUNT`把模型配置按启发式代价贪心均分，INDEX从0开始。各分片须使用相同模型、尺寸、网格、排除项和分片总数，才能保证不重不漏；每个配置的全部层、预算和后处理留在同一分片。代价根据模型/特征尺寸估计，不是实际耗时保证；每个分片在每个场景采用同一组模型配置。
+
+```bash
+# 分别在两个终端启动，物理GPU 2和3分别负责不同配置分片
+export FM_BASE_ROOT=/data5/renzhizhen
+./run_extension.sh --gpu 2 --job-shard 0/2
+./run_extension.sh --gpu 3 --job-shard 1/2
+# 先查看分片计划（不加载数据、不训练）
+./run_extension.sh --gpu 2 --job-shard 0/2 --plan-only
+```
+
+`run_extension.sh`封装上述extension任务映射、LWMa native、四个训练预算和`scan-round both`，每进程默认128 GiB特征缓存、64 GiB主机可用内存预留，结果写入`outputs/downstream_extension_DL4/`。其余规则与`run_downstream.sh`一致：全层raw，仅末层额外后处理，固定data/init seed=42，无观测噪声。缓存上限不是总RAM上限；这组默认值面向约500 GiB主机上的两个进程，可通过命令行覆盖。GPU容量不足时降低`--batch-size`或`--head-batch-size`。
+
+两个GPU分片共用同一个结果根目录，不按GPU再复制一套目录：`runs/<dataset_id>/<model>/<preprocess_N_K>/<run_id>/`保存各配置结果，`scans/`保存各进程的计划与状态，`splits/`保存固定验证/测试划分，根目录CSV汇总两个分片。可另建`logs/gpu2.log`和`logs/gpu3.log`保存控制台输出。数据生成指纹和小型划分记录仍在`data/memory_records/`；该目录不保存完整在线信道。外部场景和QuaDRiGa原始HDF5仍在`FM_SCENARIO_ROOT`，不随结果后缀改名。
+
+使用tmux时，在两个会话内分别设置环境变量，并前台执行`./run_extension.sh --gpu 2 --job-shard 0/2`与`./run_extension.sh --gpu 3 --job-shard 1/2`，无需nohup或后台符号。`--output-dir`可以覆盖默认输出目录；已有旧目录不会自动搬迁。
+
 
 扫描使用线性探针；自定义单层、读出或MLP实验使用单次入口。训练后恢复验证最优头并立即测试。`--mode eval --load-downstream-head`支持保存头的独立评测，要求单一阶段、读出、任务和预算，并校验配置身份。
 
@@ -316,11 +344,11 @@ python generate_data.py --source quadriga --scenario UMi \
 | 文件 | 职责 |
 |---|---|
 | `README.md`、`requirements.txt`、`.gitignore` | 项目说明、Python依赖及Git排除规则 |
-| `run.sh`、`run_downstream.sh` | 分别启动表征扫描和下游探针扫描，设置解释器、GPU及默认参数 |
+| `run.sh`、`run_downstream.sh`、`run_extension.sh` | 表征扫描、通用下游扫描、按场景分配新旧任务的扩展扫描入口，设置解释器、GPU及默认参数 |
 | `generate_data.py` | 显式离线数据生成和导入入口 |
 | `data.py`、`memory_data.py` | 数据读取、空间划分、内存母信道与子配置视图 |
 | `features.py`、`layer_cache.py` | 特征提取、统计、全层/逐层/部分缓存 |
-| `scan_plan.py`、`resume.py` | 下游配置选择、完整配置续跑及并发锁 |
+| `scan_plan.py`、`dataset_catalog.py`、`resume.py` | 下游配置选择与代价分片、场景与任务映射、完整配置续跑及并发锁 |
 | `downstream.py` | 探针实验入口、扫描调度与汇总 |
 | `probes.py`、`tasks.py` | 探针后处理、训练、标签和任务指标 |
 | `representation_analysis.py` | 表征分析入口、扫描与汇总 |

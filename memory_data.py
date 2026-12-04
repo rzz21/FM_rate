@@ -74,6 +74,9 @@ def _read_exact(stream,n):
 def build_memory_dataset(source,scenario,sample_num=20000,seed=42,scenario_root=SCENARIO_ROOT,record_root=None,sionna_python=None,samples_per_src=1000000):
     config=dict(source=source,scenario=scenario,sample_num=sample_num,seed=seed,fc_hz=3.5e9,scs_hz=30000.,spatial_block_m=20,split_gap_m=5)
     root=Path(scenario_root);record_root=Path(record_root or ROOT/'data/memory_records')
+    if source=='quadriga':
+        from sources.quadriga import scan_dataset
+        return scan_dataset(root/'quadriga'/scenario,scenario,seed,record_root)
     if source=='deepmimo':
         from sources.deepmimo import load_v4
         folder=root/scenario
@@ -88,6 +91,13 @@ def build_memory_dataset(source,scenario,sample_num=20000,seed=42,scenario_root=
         paths={k:v[ids] for k,v in paths.items()}
     elif source=='sionna':
         config.update(path_solver_deterministic=True,path_order='delay_direction_gain_v1',samples_per_src=samples_per_src,max_depth=3,trace_batch_size=32,candidate_factor=8,tx_position=[8.5,21,27],rx_bounds=[-150,150,-150,150],rx_height=1.5)
+        if scenario=='office_corridor':
+            from sources.office_scene import ensure_office_scene
+            ensure_office_scene(root/'sionna'/scenario)
+            office=json.loads((root/'sionna'/scenario/'scene_config.json').read_text())
+            config.update(tx_position=office['tx_position_m'],rx_height=office['rx_height_m'],
+                          rx_regions=office['receiver_regions'],spatial_block_m=5,split_gap_m=.25,
+                          max_depth=5,position_sampler='office_regions_area_v1')
         xml=root/'sionna'/scenario/f'{scenario}.xml'
         config['scene_sha256']=digest({str(p.relative_to(xml.parent)):sha256(p) for p in sorted(xml.parent.rglob('*')) if p.is_file()})
         command=[str(sionna_python or SIONNA_PYTHON),str(Path(__file__).resolve()),'--sionna-worker',json.dumps(dict(config,scene_xml=str(xml)))]
@@ -117,12 +127,21 @@ def build_memory_dataset(source,scenario,sample_num=20000,seed=42,scenario_root=
     else:raise ValueError('Memory scan supports DeepMIMO and Sionna; QuaDRiGa imported separately')
     return MemoryChannelDataset(paths,config,record_root)
 
+def sample_sionna_positions(config,total,rng):
+    if 'rx_regions' not in config:
+        bounds=config['rx_bounds']
+        return np.column_stack((rng.uniform(bounds[0],bounds[1],total),rng.uniform(bounds[2],bounds[3],total),np.full(total,config['rx_height'])))
+    regions=config['rx_regions'];lo=np.array([r['xy_min'] for r in regions]);hi=np.array([r['xy_max'] for r in regions])
+    area=np.prod(hi-lo,axis=1);which=rng.choice(len(regions),total,p=area/area.sum())
+    xy=lo[which]+rng.random((total,2))*(hi-lo)[which]
+    return np.column_stack((xy,np.full(total,config['rx_height'])))
+
 def _sionna_worker(config):
     import contextlib
     from sources.sionna import trace_batches
     output=sys.stdout.buffer
     n=config['sample_num'];rng=np.random.default_rng(config['seed']);total=n*config['candidate_factor'];bounds=config['rx_bounds']
-    position=np.column_stack((rng.uniform(bounds[0],bounds[1],total),rng.uniform(bounds[2],bounds[3],total),np.full(total,config['rx_height'])))
+    position=sample_sionna_positions(config,total,rng)
     accepted=0
     with contextlib.redirect_stdout(sys.stderr):
         for offset,batch in trace_batches(config['scene_xml'],position,config['tx_position'],config['fc_hz'],config['max_depth'],config['trace_batch_size'],config['seed'],config['samples_per_src']):

@@ -1,6 +1,7 @@
 {
-  "validated_implementation_hash": "6f92efe668ef",
+  "validated_implementation_hash": "8f0060561e9a",
   "legacy_implementation_hashes": [
+    "6f92efe668ef",
     "21a28e5fe81d",
     "431caea03a83",
     "32167fd32672",
@@ -37,5 +38,6 @@
   "scope": "Only matching complete scene/configurations; no changes to labels, model preprocessing, FP32, probe optimizer or PCA algorithm",
   "sionna_data_revision": "deterministic solver + exact canonical path order; new dataset ID and manifest; legacy Munich data not reused",
   "deepmimo_generator_unchanged": true,
-  "physical_probe_extension_validation": "38 tests passed; all three new scalar probes trained/tested on synthetic paths; original beam/los/delay labels and metrics exactly match committed baseline. Default data/model/probe settings unchanged; only completed scientific-config matches reusable."
+  "physical_probe_extension_validation": "38 tests passed; all three new scalar probes trained/tested on synthetic paths; original beam/los/delay labels and metrics exactly match committed baseline. Default data/model/probe settings unchanged; only completed scientific-config matches reusable.",
+  "scene_extension_validation": "42 tests passed; original Munich RNG positions exactly unchanged; historical cities retain source config/splits and probe training. Added office/QuaDRiGa sources and deterministic job partitions. LWMa defaults to native, but matching individual native job behavior unchanged. Both real QuaDRiGa environments verified: 15000 drops each and exact mother/subview equality. Office XML loaded; GPU path tracing not validated on this host."
 }

@@ -194,10 +194,14 @@ def evaluation_split(dataset,data_seed=42,eval_samples=2000):
 def scan_main(argv=None):
     import gc,sys,copy
     from memory_data import build_memory_dataset
-    from scan_plan import downstream_jobs
+    from scan_plan import downstream_jobs,shard_jobs
+    from dataset_catalog import DATASETS,select_datasets,scene_tasks
     p=argparse.ArgumentParser(description='RAM downstream sweep: raw all stages + final-layer postprocessing')
     p.add_argument('--scan-memory',action='store_true')
     p.add_argument('--datasets',default='rome,cairo,munich');p.add_argument('--models',default='raw,lwm,lwm11,lwma,wifo,swit,csi_mae,csi_clip')
+    p.add_argument('--lwma-preprocess',choices=['native','aligned','both'],default='native')
+    p.add_argument('--job-shard',default='0/1',help='Zero-based INDEX/COUNT; balanced disjoint model/config subsets')
+    p.add_argument('--task-profile',choices=['uniform','extension'],default='uniform',help='extension: old cities=new probes, indoor=all six, QuaDRiGa=original three')
     p.add_argument('--wifo-sizes',default='tiny,little,small,base')
     p.add_argument('--exclude-jobs',default='',help='Comma-separated model:size:NxK exclusions, e.g. wifo:base:64x128')
     p.add_argument('--grids',default='32x32,32x64,32x128,64x32,64x64,64x128')
@@ -220,21 +224,21 @@ def scan_main(argv=None):
     a=p.parse_args(argv);budgets=parse_budgets(a.train_budgets)
     if min(a.eval_samples,a.sample_num,a.max_cache_gb,a.epochs,a.patience,a.batch_size,a.head_batch_size)<=0:raise ValueError('Sizes and budgets must be positive')
     stage_treatments(a,'layer_01',argparse.Namespace(depth=1))
-    names={'rome':('deepmimo','city_22_rome_3p5'),'cairo':('deepmimo','city_24_cairo_3p5'),'munich':('sionna','munich')}
-    selected=a.datasets.split(',');models=a.models.split(',')
-    if len(set(selected))!=len(selected) or any(n not in names for n in selected):raise ValueError('Select rome,cairo,munich without duplicates')
+    names=DATASETS
+    selected=select_datasets(a.datasets);models=a.models.split(',')
     if any(t not in TASKS for t in a.tasks.split(',')):raise ValueError('Unknown task')
-    jobs=[j for j in downstream_jobs(a.models,a.wifo_sizes,a.grids,a.swit_checkpoints) if not (a.scan_round=='last_post' and j['model']=='raw')]
+    jobs=[j for j in downstream_jobs(a.models,a.wifo_sizes,a.grids,a.swit_checkpoints,a.lwma_preprocess) if not (a.scan_round=='last_post' and j['model']=='raw')]
     excluded=set(filter(None,a.exclude_jobs.split(',')))
     valid_exclusions={f'{j["model"]}:{j["model_size"]}:{j["n_ant"]}x{j["n_sc"]}' for j in jobs}
     if excluded-valid_exclusions:raise ValueError(f'Exclusions not in selected plan: {excluded-valid_exclusions}')
     jobs=[j for j in jobs if f'{j["model"]}:{j["model_size"]}:{j["n_ant"]}x{j["n_sc"]}' not in excluded]
+    jobs,shard_loads=shard_jobs(jobs,a.job_shard)
     if a.aggregate_only:
         from resume import job_lock
         with job_lock(a.output_dir,'aggregate',blocking=True):aggregate(Path(a.output_dir),plots=False)
         return
     if a.plan_only:
-        print(json.dumps(dict(vars(a),budgets=budgets,jobs_per_scene=len(jobs),jobs=jobs),indent=2));return
+        print(json.dumps(dict(vars(a),budgets=budgets,jobs_per_scene=len(jobs),jobs=jobs,shard_costs=shard_loads,scene_tasks={name:scene_tasks(name,a.task_profile,a.tasks) for name in selected}),indent=2));return
     if a.device.startswith('cuda') and not torch.cuda.is_available():raise RuntimeError('CUDA initialization failed; check nvidia-smi and driver before starting')
     root=Path(a.output_dir);root.mkdir(parents=True,exist_ok=True)
     # Separate scan invocations retain metadata; never overwrite previous scene records.
@@ -243,7 +247,8 @@ def scan_main(argv=None):
     statuses=[]
     for name in selected:
         source,scenario=names[name]
-        print(f'Preparing {name}: {a.sample_num} mother samples in RAM',flush=True)
+        current_tasks=scene_tasks(name,a.task_profile,a.tasks)
+        print(f'Preparing {name}; tasks={current_tasks}; memory sample target={a.sample_num} (QuaDRiGa uses stored drops)',flush=True)
         dataset=build_memory_dataset(source,scenario,a.sample_num,a.data_seed,a.scenario_root,sionna_python=a.sionna_python,samples_per_src=a.sionna_rays)
         split=evaluation_split(dataset,a.data_seed,a.eval_samples)
         if max(budgets)>len(split['train']):raise ValueError(f'{name}: requested budget exceeds {len(split["train"])} training samples')
@@ -254,7 +259,7 @@ def scan_main(argv=None):
                 '--preprocess',j['preprocess'],'--input-types',j['readouts'],'--stages','raw' if j['model']=='raw' else ('layers' if a.scan_round=='last_post' else 'preprocessed,embedding,block_input,layers'),
                 '--layers','last' if a.scan_round=='last_post' else 'all','--head-type','linear','--feature-cache','ram','--resume']
             for key in ('data_seed','init_seed','train_budgets','scan_round','last_transforms','pca_ranks','noise_snr_db','device','batch_size','head_batch_size','threads','max_cache_gb','feature_strategy','host_reserve_gb','epochs','patience','lr','weight_decay','tasks','output_dir'):
-                opts+=['--'+key.replace('_','-'),str(getattr(a,key))]
+                opts+=['--'+key.replace('_','-'),str(current_tasks if key=='tasks' else getattr(a,key))]
             if j.get('checkpoint'):opts+=['--checkpoint',j['checkpoint']]
             if j.get('model_size'):opts+=['--model-size',j['model_size']]
             if a.save_downstream_head:opts+=['--save-downstream-head']
